@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Bom Lab",
+    "pt": "Português do Brasil",
+    "kicker": "BRAZILIAN PORTUGUESE · A2",
+    "subtitle": "A skill tree for talking with Brazilian friends and family: do the station, prove it aloud, use it with them.",
+    "goal": "Hold a 15-minute conversation with a patient Brazilian relative: introduce yourself, talk about family, work and your day, tell what happened and what you plan, follow slow speech and voice notes, and write WhatsApp messages. That is CEFR A2, the same distance Genki I takes you in Japanese, but with no new script to learn.",
+    "note": "No textbook: the syllabus is built for this goal. Brazilian Portuguese is the target; every station notes where Portugal differs and where Spanish will trip you up."
+  },
+  "branches": [
+    {
+      "id": "sons",
+      "title": "Sounds",
+      "pt": "Sons",
+      "file": "data/sons.json",
+      "desc": "The trunk. Vowels, nasals, the r's, Brazilian ti/di, stress and regional accents.",
+      "why": "There is no new alphabet, so sound is the hurdle. Get it right early and everyone understands you.",
+      "code": "S",
+      "color": "#009c3b",
+      "ink": "#ffffff"
+    },
+    {
+      "id": "gramatica",
+      "title": "Grammar to A2",
+      "pt": "Gramática",
+      "file": "data/gramatica.json",
+      "desc": "Twelve stations from ser and estar to the past tenses, pronouns and the subjunctive phrases you can't avoid.",
+      "why": "This is the course. Each station says what it lets you do with family.",
+      "code": "G",
+      "color": "#f2b705",
+      "ink": "#1a1a1a"
+    },
+    {
+      "id": "familia",
+      "title": "With family and friends",
+      "pt": "Família e amigos",
+      "file": "data/familia.json",
+      "desc": "Greetings, names, the table, plans, WhatsApp, parties, opinions, care and stories.",
+      "why": "Grammar becomes useful when you can run a whole conversation with the people you care about.",
+      "code": "F",
+      "color": "#1f5fcf",
+      "ink": "#ffffff"
+    },
+    {
+      "id": "ouvir",
+      "title": "What they say to you",
+      "pt": "Ouvir",
+      "file": "data/ouvir.json",
+      "desc": "From slow speech to tá, pra, né, voice notes, regional accents and Portugal.",
+      "why": "Speaking is easy to rehearse. Understanding fast, casual replies is where most learners get stuck.",
+      "code": "O",
+      "color": "#e4572e",
+      "ink": "#ffffff"
+    },
+    {
+      "id": "cuidado",
+      "title": "Careful: Spanish, English and Portugal",
+      "pt": "Cuidado!",
+      "file": "data/cuidado.json",
+      "desc": "False friends, Spanish habits, gender flips, and the words that change between Brazil and Portugal.",
+      "why": "Knowing a little Spanish is a head start with traps. This line is where you defuse them.",
+      "code": "C",
+      "color": "#7a4bd1",
+      "ink": "#ffffff"
+    }
+  ]
+}

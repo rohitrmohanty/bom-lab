@@ -1,0 +1,148 @@
+{
+  "nodes": [
+    {
+      "id": "o1-slow",
+      "title": "Slow, clear speech",
+      "pt": "Devagar, por favor",
+      "requires": [],
+      "ref": "Cover: understanding one friendly speaker talking slowly about everyday topics. Practice: 10 minutes a day of slow, graded audio or a tutor speaking slowly, with the transcript afterwards.",
+      "why": "Your ear needs easy input before hard input. Slow speech builds the habit of listening for meaning, not for every word.",
+      "proof": "Listen to a 2-minute slow clip, then explain the main idea and three details in Portuguese.",
+      "use": "'Pode falar mais devagar, por favor?' is the phrase that makes every other station possible.",
+      "br": "Start with Brazilian audio if your family is Brazilian. European Portuguese sounds faster and swallows vowels, which can confuse a beginner.",
+      "mistake": {
+        "title": "Listening for every word",
+        "why": "You get stuck on one unknown word and miss the next five sentences.",
+        "fix": "Listen for the topic first, then the details, then replay with the transcript.",
+        "proof": "Summarise a clip after one listen, without pausing."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "o2-reductions",
+      "title": "Casual speech: tá, pra, né, cê, tô",
+      "pt": "Tá, pra, né, cê",
+      "requires": ["o1-slow"],
+      "ref": "Cover: tá (está), tô (estou), pra (para), né (não é), cê (você), cadê (onde está), bora (vamos embora), pro/pra (para o/a), 'num' (não), 'tá bom', 'beleza', 'valeu'. Practice: decode a 3-minute casual chat.",
+      "why": "Textbook Portuguese and spoken Brazilian Portuguese differ a lot. These short words are the bridge.",
+      "proof": "Listen to a casual conversation and write the full form of every reduced word you hear.",
+      "use": "'Cê tá bem?' 'Tô sim, e você?' 'Bora comer?'",
+      "br": "These reductions are very Brazilian. Portuguese speakers shorten words too, but 'né', 'cê', 'cadê' and 'bora' are Brazilian.",
+      "mistake": {
+        "title": "Writing 'tá' and 'pra' in formal messages",
+        "why": "They are spoken forms. In a formal email, write está and para.",
+        "fix": "Use them in speech and chats, not in formal writing.",
+        "proof": "Rewrite a casual chat in standard written Portuguese."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "o3-numbers",
+      "title": "Numbers, prices and times heard fast",
+      "pt": "Quanto custa? Que horas são?",
+      "requires": ["o1-slow"],
+      "ref": "Cover: 0-100, hundreds, thousands, prices in reais, telephone numbers, dates, clock times, 'meia', 'quinze', 'um quarto'. Practice: dictation of 20 numbers, then 10 times and 10 prices.",
+      "why": "Prices, times, addresses and phone numbers are where mishearing costs you real money or missed meetings.",
+      "proof": "Write down 20 numbers, 10 times and 10 prices said at normal speed by a tutor, with 90% correct.",
+      "use": "'São dezoito e trinta.' 'Custa vinte e cinco e noventa.' 'Meu número é onze, nove...'",
+      "br": "Brazil: prices are in reais and centavos ('dez reais e cinquenta'). Phone numbers are often said digit by digit. Portugal: euros and 'cêntimos', and numbers like 'dezasseis' (BR: dezesseis).",
+      "mistake": {
+        "title": "Mixing up 15, 50 and 5",
+        "why": "Quinze, cinquenta and cinco sound similar when spoken fast.",
+        "fix": "Practise minimal pairs: quinze/cinquenta, treze/trinta, quatorze/quarenta.",
+        "proof": "Dictate 20 pairs and write them correctly."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "o4-questions",
+      "title": "The questions you will be asked",
+      "pt": "Quantos anos? Tem namorada?",
+      "requires": ["o2-reductions", "f3-family-words"],
+      "ref": "Cover: Você é de onde? Mora onde? Faz o quê? Tem irmãos? É casado? Tem filhos? Gostou do Brasil? Já comeu? Vai ficar quanto tempo? Practice: listen to 20 questions and answer each in one sentence.",
+      "why": "Brazilian family conversations often start with direct personal questions. They are curiosity and care, not rudeness.",
+      "proof": "A tutor asks you 20 personal questions at normal speed. You answer 18 correctly in Portuguese.",
+      "use": "'Você é casado? Tem filhos? Gostou da comida? Quanto tempo vai ficar?'",
+      "br": "Brazil: questions about age, relationship, children and weight can be asked casually among family. Answer lightly and ask back.",
+      "mistake": {
+        "title": "Taking personal questions as an insult",
+        "why": "Directness is a sign of interest, not criticism.",
+        "fix": "Answer simply, smile, and ask the same back.",
+        "proof": "Answer 10 personal questions politely."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "o5-voice-notes",
+      "title": "Voice notes at 1.5x",
+      "pt": "Áudio no zap",
+      "requires": ["o2-reductions", "o3-numbers"],
+      "ref": "Cover: understanding a 1-minute voice note with background noise, hesitation and slang. Practice: listen at normal speed, then 1.25x, then 1.5x.",
+      "why": "Family will send voice notes, not texts. You need to follow them without replaying five times.",
+      "proof": "Understand a 1-minute voice note after two listens and write a three-line reply.",
+      "use": "'Ouvi seu áudio, vou te responder daqui a pouco.'",
+      "br": "Brazil: long voice notes are normal. You can speed them up in WhatsApp. It is okay to ask 'Pode escrever?' once in a while.",
+      "mistake": {
+        "title": "Replaying the whole voice note",
+        "why": "It wastes time and teaches you nothing.",
+        "fix": "Listen once for gist, once for details, then reply.",
+        "proof": "Reply to three voice notes within 10 minutes each."
+      },
+      "train": { "learn": "zap", "mistake": "zap" }
+    },
+    {
+      "id": "o6-media",
+      "title": "Songs, novelas and YouTube",
+      "pt": "Novela, música, vídeo",
+      "requires": ["o5-voice-notes"],
+      "ref": "Cover: watching Brazilian TV, YouTube and music with Portuguese subtitles. Practice: 20 minutes a day, repeat the same episode twice.",
+      "why": "Authentic media shows how people really talk and gives you something to discuss with family.",
+      "proof": "Watch a 10-minute video, then tell a friend the plot and two jokes in Portuguese.",
+      "use": "Ask your family what they are watching and say 'Eu também assisti!'",
+      "br": "Brazil: 'assistir' means to watch. Portugal says 'ver'.",
+      "mistake": {
+        "title": "Always using English subtitles",
+        "why": "Your eyes read English and your ears stop listening.",
+        "fix": "Use Portuguese subtitles, then none.",
+        "proof": "Watch one episode with no subtitles at the end."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "o7-regions",
+      "title": "Regional ears",
+      "pt": "Sotaques do Brasil",
+      "requires": ["o5-voice-notes", "s8-regions"],
+      "ref": "Cover: carioca, paulista, mineiro, nordestino, gaúcho, and how each one sounds. Practice: listen to a 3-minute clip from each region.",
+      "why": "Your friend's accent will not be the one in your textbook. Practice adapting.",
+      "proof": "Listen to three clips from three regions and name two features of each.",
+      "use": "If your family is from Minas, expect 'uai' and 'trem'. If from Rio, expect 'sh' and 'né?'.",
+      "br": "All accents are mutually understood in Brazil. The learner challenge is vocabulary, not grammar.",
+      "mistake": {
+        "title": "Thinking you misheard",
+        "why": "It is the accent. A -ti may be 'chi' or 't' depending on the region.",
+        "fix": "Ask once, then adapt to the speaker's rhythm.",
+        "proof": "Understand a clip from each region at 80%."
+      },
+      "train": { "learn": "sons", "mistake": "sons" }
+    },
+    {
+      "id": "o8-portugal",
+      "title": "Hearing European Portuguese",
+      "pt": "O português de Portugal",
+      "requires": ["o7-regions"],
+      "ref": "Cover: vowel reduction, 'sh' for s, 'tu' forms, vocabulary (autocarro, casa de banho, pequeno-almoço), 'estar a + infinitive'. Practice: listen to 3 minutes of a Portuguese speaker.",
+      "why": "If you meet a Portuguese friend or watch Portuguese media, the accent will shock you. Knowing what changes helps you adapt.",
+      "proof": "Listen to a European clip and list five differences from Brazilian speech.",
+      "use": "Portuguese tourists in Brazil, or a Portuguese colleague, will sound quite different.",
+      "br": "Brazilians generally understand Portuguese speakers, though some find the vowel reduction hard. Portuguese people are used to Brazilian accents from TV and music.",
+      "mistake": {
+        "title": "Assuming the two are separate languages",
+        "why": "They share grammar and most words but differ in sound and some vocabulary.",
+        "fix": "Treat Portugal as another accent with its own vocabulary, not as a different language.",
+        "proof": "Explain three sound differences and five vocabulary differences."
+      },
+      "train": { "learn": "brpt", "mistake": "brpt" }
+    }
+  ]
+}

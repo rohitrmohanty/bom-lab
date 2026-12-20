@@ -1,0 +1,232 @@
+{
+  "nodes": [
+    {
+      "id": "g1-ser-estar",
+      "title": "G1: Ser and estar, and who you are",
+      "pt": "Eu sou, eu estou",
+      "requires": [],
+      "ref": "Cover: eu, você, ele/ela, nós, a gente, vocês, eles/elas; ser and estar in the present; Tudo bem? Qual é o seu nome? De onde você é? Practice: introduce yourself and three people you know.",
+      "why": "Ser and estar are in almost every sentence. They are the foundation for introductions, describing people and saying how you are.",
+      "proof": "Say eight sentences aloud: your name, where you are from, your job, your age, how you are today, and where you are now. Ask a tutor three questions using ser and three using estar.",
+      "use": "Introducing yourself to your friend's mother: 'Muito prazer, eu sou o Rohit, eu sou amigo da Ana.'",
+      "br": "Brazil: você is the normal informal 'you'. Portugal: tu with friends, and o senhor/a senhora with people you respect. In Portugal você can sound distant or even rude to some people, so do not copy Brazilian você there. In Brazil the greeting 'Tudo bem?' is the default; in Portugal 'Como estás?'.",
+      "es": "Same two verbs as Spanish and the same logic (ser = what something is, estar = how or where it is). The forms look familiar but differ: soy → sou, estoy → estou, es → é, está → está.",
+      "mistake": {
+        "title": "Saying 'tenho fome' like Spanish 'tengo hambre'",
+        "why": "Brazilians say 'estou com fome/sede/frio/calor/sono' (I am with hunger...). 'Tenho fome' is understood and is common in Portugal, but sounds off in Brazil. Age still uses ter: 'tenho 30 anos'.",
+        "fix": "Learn a short list: estou com + fome, sede, frio, calor, sono, medo, pressa.",
+        "proof": "Say 'Estou com fome. Tenho 30 anos.' and five more sentences with estou com."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "g2-gender",
+      "title": "G2: Nouns, gender, articles and plurals",
+      "pt": "O, a, os, as",
+      "requires": ["g1-ser-estar"],
+      "ref": "Cover: o/a/os/as, um/uma, gender rules (-o, -a, -ção, -dade, -agem, -ema), plurals (-s, -ões, -ães, -ãos, -l → -is), adjective agreement. Practice: 20 nouns from your home with the right article.",
+      "why": "Every noun has a gender and every adjective has to agree. Getting these right is a big part of sounding careful.",
+      "proof": "Describe five objects in your room with article + noun + adjective, including two plurals. Then check each noun's gender.",
+      "use": "Talking about food and the house: 'o arroz, a farofa, os pães, as mãos'.",
+      "br": "In Brazil possessives usually drop the article: 'meu pai'. In Portugal it is common to say 'o meu pai'. Both are understood.",
+      "es": "Many nouns flip gender from Spanish: o leite (la leche), o sangue (la sangre), o sal (la sal), a ponte (el puente), a árvore (el árbol), a cor (el color), a viagem (el viaje). Check the Cuidado line for the full list.",
+      "mistake": {
+        "title": "Plural of -ão words",
+        "why": "-ão has three plural forms: pão → pães, mão → mãos, avião → aviões. Learners guess.",
+        "fix": "Most -ão words take -ões; learn the common exceptions: mão/mãos, irmão/irmãos, cidadão/cidadãos, pão/pães, alemão/alemães, capitão/capitães.",
+        "proof": "Write the plural of 10 -ão words and check them."
+      },
+      "train": { "learn": "gender", "mistake": "gender" }
+    },
+    {
+      "id": "g3-present",
+      "title": "G3: Present tense of regular verbs",
+      "pt": "Eu falo, eu como, eu abro",
+      "requires": ["g2-gender"],
+      "ref": "Cover: -ar, -er, -ir endings in the present; negative with não; questions; gostar de + noun or verb; a gente + 3rd person. Practice: say 15 sentences about your week.",
+      "why": "This is the tense for habits, facts and what is happening now. With it you can say a lot.",
+      "proof": "Talk aloud for 60 seconds about what you do each day, using falar, trabalhar, comer, morar and abrir at least once.",
+      "use": "Small talk at the table: 'Eu moro na Irlanda, eu trabalho com computadores, eu gosto muito de feijoada.'",
+      "br": "Brazil: in speech, você takes the same form as ele/ela, so verbs are easy: você fala, você come. 'A gente' replaces nós in conversation and also takes ele/ela's form: a gente fala. In Portugal tu has its own form (tu falas) and nós is used more.",
+      "es": "Endings are close to Spanish but not the same: hablo → falo, hablas → você fala, hablamos → falamos. And gustar is gostar de: not 'me gosta' but 'eu gosto de'.",
+      "mistake": {
+        "title": "Saying 'me gosta' (Spanish word order)",
+        "why": "In Spanish the thing liked is the subject (me gusta la música). In Portuguese the person is the subject: eu gosto de música.",
+        "fix": "Say: eu gosto de + noun or infinitive. For people use 'eu gosto dele/dela'.",
+        "proof": "Say five likes and five dislikes using gostar de."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "g4-irregulars",
+      "title": "G4: The essential irregular verbs",
+      "pt": "Ter, ir, fazer, poder, querer...",
+      "requires": ["g3-present"],
+      "ref": "Cover: ter, ir, fazer, poder, querer, dar, ver, vir, saber, dizer in the present, and tem = there is. Practice: one sentence per verb and person.",
+      "why": "These ten verbs are the most common in daily life. You cannot make plans, ask for things or say what you know without them.",
+      "proof": "Conjugate all ten for eu, você and eles from memory, then use each in a real sentence.",
+      "use": "Daily life: 'Você quer café? Eu posso ajudar? A gente vai ao mercado.'",
+      "br": "Brazil: 'tem' is the normal way to say 'there is/are' in speech (tem leite na geladeira). 'Há' sounds formal or Portuguese, and 'existe' is used more in writing.",
+      "es": "Spanish 'hay' is Brazilian 'tem' (casual) or 'há' (formal). Spanish 'tener' is 'ter', 'poder' is the same, 'querer' is the same, 'ir' is 'ir' (vou, vai, vamos, vão).",
+      "mistake": {
+        "title": "Missing the circumflex plural: têm, vêm",
+        "why": "ele tem and eles têm sound the same in speech but are different in writing. Same for vem/vêm.",
+        "fix": "Learn the pair together: ele tem / eles têm, ele vem / eles vêm.",
+        "proof": "Write four sentences using tem, têm, vem and vêm."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "g5-future-progressive",
+      "title": "G5: Near future and 'doing right now'",
+      "pt": "Eu vou fazer, eu estou fazendo",
+      "requires": ["g4-irregulars"],
+      "ref": "Cover: ir + infinitive for the future, estar + gerund (-ando, -endo, -indo) for right now, and the Portuguese version (estar a + infinitive). Practice: describe your plans for tomorrow and what you are doing right now.",
+      "why": "Most spoken future is ir + infinitive. The progressive tells people what is happening now. Together they carry most daily conversation.",
+      "proof": "Say five plans for the weekend (vou + infinitive) and describe five things happening around you (estou + gerund).",
+      "use": "'Estou chegando!' (I'm almost there) and 'Vou passar aí amanhã' are two of the most used sentences in Brazilian daily life.",
+      "br": "Brazil: estou falando (gerund). Portugal: estou a falar (a + infinitive). Both are correct for their own country, but only the Brazilian one is common in Brazil.",
+      "es": "Spanish ir a + infinitive becomes simply ir + infinitive (vou comer), with no 'a'. Spanish estar + gerund (estoy hablando) maps directly: estou falando.",
+      "mistake": {
+        "title": "Adding 'a' after ir: 'vou a comer'",
+        "why": "Copying Spanish voy a comer. In Portuguese the verb follows directly.",
+        "fix": "Say: vou comer, vai chover, vamos sair. No 'a'.",
+        "proof": "Say 10 near-future sentences without 'a'."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "g6-this-that-mine",
+      "title": "G6: This, that, mine and contractions",
+      "pt": "Este, esse, meu, no, na, do, da",
+      "requires": ["g2-gender"],
+      "ref": "Cover: este/esse/aquele, isto/isso/aquilo, meu/seu/dele/dela, and contractions (em+o = no, de+a = da, a+o = ao, por+o = pelo, em+isso = nisso). Practice: 15 sentences using at least five different contractions.",
+      "why": "Portuguese glues small words together. You will hear and read no, na, do, da, ao, pelo, nisso constantly.",
+      "proof": "Say 'O livro é do meu pai', 'Moro no Rio', 'Vou ao mercado' and 7 more sentences with the correct contraction.",
+      "use": "'Esse é o meu tio, aquela é a minha prima.' Pointing out family in a photo.",
+      "br": "In Brazilian speech 'esse/essa' is used for both 'this' and 'that' nearby, while 'este' is more formal. 'Seu/sua' can mean your or his/her, so Brazilians clarify with 'dele/dela'. 'Teu/tua' is used mostly in Portugal and some regions.",
+      "es": "Spanish only contracts a+el = al and de+el = del. Portuguese contracts almost every preposition + article: no, na, nos, nas, do, da, pelo, pela, neste, nisso.",
+      "mistake": {
+        "title": "Leaving contractions apart: 'em o', 'de a'",
+        "why": "Writing or saying the words separately sounds unnatural and is incorrect in standard speech.",
+        "fix": "Treat em+o as no, em+a as na, de+o as do, de+a as da. Learn them in chunks: no Brasil, na casa, do pai, da mãe.",
+        "proof": "Fill 15 gaps with the right contraction."
+      },
+      "train": { "learn": "gender", "mistake": "gender" }
+    },
+    {
+      "id": "g7-daily-life",
+      "title": "G7: Reflexives and your day",
+      "pt": "Eu me levanto, a gente se vê",
+      "requires": ["g5-future-progressive", "g6-this-that-mine"],
+      "ref": "Cover: me/te/se/nos, reflexive verbs (acordar, levantar-se, sentar-se, chamar-se, sentir-se), time (Que horas são? às 8h), days and frequency words (sempre, às vezes, nunca). Practice: describe a full day from waking to sleeping.",
+      "why": "Daily routine is a staple of conversation with family. It also introduces reflexive pronouns, which you need for 'a gente se vê'.",
+      "proof": "Describe your day in 10 sentences with at least four reflexive verbs and four clock times.",
+      "use": "'Eu me chamo Rohit.' 'A gente se vê no domingo.' 'Como você está se sentindo?'",
+      "br": "Brazil: the pronoun usually goes before the verb (eu me levanto, me liga). Portugal: after it (levanto-me, liga-me), and you will see hyphens. Both are correct for their own country.",
+      "es": "Spanish me levanto becomes eu me levanto, same idea. Not every Spanish reflexive stays reflexive: 'wake up' is just 'acordar' (eu acordo cedo).",
+      "mistake": {
+        "title": "Using the Portuguese hyphen position in Brazil",
+        "why": "'Levanto-me' and 'chamo-me' sound formal or European to Brazilians.",
+        "fix": "In speech, put the pronoun first: eu me chamo, me ajuda, a gente se vê.",
+        "proof": "Say 10 reflexive sentences with the pronoun before the verb."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "g8-past",
+      "title": "G8: What happened (pretérito perfeito)",
+      "pt": "Eu fui, eu fiz, eu comi",
+      "requires": ["g4-irregulars"],
+      "ref": "Cover: regular -ar/-er/-ir endings (falei, comi, abri) and irregulars (fui, fiz, tive, estive, dei, vi, vim, disse, pude, quis); já, ainda não, ontem, semana passada. Practice: tell what you did yesterday and last weekend.",
+      "why": "Telling what happened is half of all conversation. Ser and ir share the same past form (fui), and learners often trip on it.",
+      "proof": "Tell a 60-second story about your last weekend using at least eight different past verbs, five of them irregular.",
+      "use": "'Onde você foi nas férias? O que você fez ontem? Você já comeu?'",
+      "br": "The forms are the same in both varieties. In Brazil the simple past covers 'have you eaten?': 'Você já comeu?' 'Já comi.' or 'Ainda não.'",
+      "es": "Be careful: fui (I went / I was), fiz (I did), tive (I had), esteve (he was). 'Hablé' is 'falei', 'hablamos' (past) is 'falamos' (same as present, so context decides).",
+      "mistake": {
+        "title": "Confusing fui (ser) and fui (ir)",
+        "why": "The past of ser and ir is identical. 'Fui ao mercado' (I went) vs 'Fui professor' (I was).",
+        "fix": "Read the next word: ao/à/para + place means going, a noun or adjective means being.",
+        "proof": "Write 5 sentences with fui as ir and 5 as ser, and have them checked."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "g9-used-to",
+      "title": "G9: What used to be (imperfeito)",
+      "pt": "Quando eu era criança...",
+      "requires": ["g8-past"],
+      "ref": "Cover: imperfeito (-ava, -ia: falava, comia, era, tinha, ia, fazia, vinha), habitual past, descriptions in the past, and polite 'queria/podia'. Practice: describe your childhood home and your first school.",
+      "why": "The imperfeito sets the scene and describes habits. It is also the polite way to ask for something: 'Queria um café'.",
+      "proof": "Talk for one minute about your childhood: where you lived, what you used to eat, who you played with, using at least six imperfeito verbs.",
+      "use": "Telling stories at the table: 'Quando eu era criança, a gente passava as férias na casa da minha avó.'",
+      "br": "Brazil: you will hear 'eu ia' and 'eu estava indo' casually for 'I was going to'. Both countries use the same forms. 'Queria' is the polite request in both.",
+      "es": "The endings are -aba (Spanish) and -ava (Portuguese), -ía and -ia. Very similar. Only 4 verbs are irregular: ser (era), ter (tinha), vir (vinha), pôr (punha).",
+      "mistake": {
+        "title": "Using perfeito for background description",
+        "why": "'Fui criança' sounds wrong. You should say 'Eu era criança.' Descriptions and habits in the past use the imperfeito.",
+        "fix": "Ask: is it an event (perfeito) or a scene/habit (imperfeito)?",
+        "proof": "Describe a past scene with 5 imperfeito verbs and tell one event inside it with perfeito."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "g10-pronouns",
+      "title": "G10: me, te, o, a, lhe: object pronouns",
+      "pt": "Eu te vi, ele me disse",
+      "requires": ["g7-daily-life", "g8-past"],
+      "ref": "Cover: me, te, nos, o/a, os/as, lhe, and the spoken versions (te, ele, ela, pra você). Practice: replace nouns with pronouns in 15 sentences and read aloud.",
+      "why": "You cannot follow a story without them: 'Ele me disse que te viu'. They also appear in set phrases like 'Me liga?' and 'Te amo'.",
+      "proof": "Say 10 sentences using me/te and 5 with o/a/lhe; explain where the pronoun goes in Brazilian and European Portuguese.",
+      "use": "'Me liga quando chegar.' 'Eu te mando uma mensagem.' 'Ele me falou que você vem.'",
+      "br": "Brazil: me/te go before the verb, o/a/lhe are rare in speech, and people say 'eu vi ele', 'eu vi ela', 'eu te vi'. Textbooks call 'vi ele' non-standard but it is everywhere in speech. Portugal: hyphen forms like 'vi-o', 'disse-me', 'dá-lhe'.",
+      "es": "Spanish lo/la/le become o/a/lhe. The Spanish pattern 'se lo dije' has no clean equivalent: say 'eu disse isso pra ele'.",
+      "mistake": {
+        "title": "Putting the pronoun after the verb in Brazil",
+        "why": "'Disse-me', 'vi-o' sound formal or European in Brazil.",
+        "fix": "Put the pronoun first when speaking: ele me disse, eu te vi, me manda.",
+        "proof": "Say 10 sentences with the pronoun before the verb."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "g11-compare-modals",
+      "title": "G11: Comparing, must, can, need",
+      "pt": "Mais, menos, melhor, ter que, precisar",
+      "requires": ["g9-used-to"],
+      "ref": "Cover: mais/menos que, tão/tanto quanto, melhor/pior, o mais..., ter que, precisar de, dever, poder, dá pra, acabar de. Practice: compare two foods, two cities and two people.",
+      "why": "Opinions, preferences and obligations fill conversations with family: 'Este é melhor que aquele, mas eu tenho que ir.'",
+      "proof": "Make 10 comparisons and 10 sentences with modals (ter que, precisar, poder, dever, dá pra).",
+      "use": "'Você precisa comer mais!' 'Dá pra gente ir amanhã.' 'Eu tenho que ir.'",
+      "br": "Brazil: 'tem que' and 'dá pra' are everyday. 'Dá pra' replaces 'é possível' and 'consigo'. Portugal often prefers 'tenho de' and 'é possível'.",
+      "es": "Spanish tener que = ter que. Portugal often says 'tenho de' instead. Spanish más/menos = mais/menos, 'mejor' = melhor, 'peor' = pior.",
+      "mistake": {
+        "title": "Using 'mais bom' or 'mais mau'",
+        "why": "Bom, mau, grande, pequeno have special comparatives: melhor, pior, maior, menor.",
+        "fix": "Learn the four as chunks: melhor, pior, maior, menor.",
+        "proof": "Say 8 comparisons using those four correctly."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "g12-wishes-polite",
+      "title": "G12: Politeness, wishes and the subjunctive you can't avoid",
+      "pt": "Queria, poderia, tomara que",
+      "requires": ["g10-pronouns", "g11-compare-modals"],
+      "ref": "Cover: queria/poderia/gostaria, imperative (fala, come, vem), tomara que / espero que / talvez / se você quiser, 'quando você vier'. Practice: ask for 10 things politely, wish 5 things to people.",
+      "why": "Even at A2 you will hear subjunctive in blessings and plans: 'Tomara que dê certo', 'Espero que você goste'. You do not need to master it, only recognise and use a few forms.",
+      "proof": "Use 'queria' and 'poderia' in five requests, and say five blessings or wishes using a ready-made subjunctive phrase.",
+      "use": "'Espero que você goste da comida.' 'Se Deus quiser, a gente se vê no Natal.' 'Boa viagem, e me avisa quando chegar.'",
+      "br": "Brazil: the imperative of você is the subjunctive form (fale, coma, venha) in formal writing, but in speech people use the indicative (fala, come, vem). Brazilians often ask with 'pode me dar...?' or 'você poderia...?' plus 'por favor'.",
+      "es": "The Spanish subjunctive habit (espero que + subjuntivo) carries over: espero que seja, tomara que dê. Forms are similar but not identical, so memorise phrases first.",
+      "mistake": {
+        "title": "Using the indicative after 'espero que'",
+        "why": "'Espero que ele vem' is wrong. It needs 'venha'.",
+        "fix": "Learn blocks: espero que seja, espero que goste, tomara que dê certo, talvez venha.",
+        "proof": "Say 8 sentences with those fixed blocks."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    }
+  ]
+}

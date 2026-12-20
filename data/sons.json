@@ -1,0 +1,154 @@
+{
+  "nodes": [
+    {
+      "id": "s1-vowels",
+      "title": "Vowels: open and closed",
+      "pt": "As vogais",
+      "requires": [],
+      "ref": "Cover: a e i o u, the accents é ê ó ô á â, and what open and closed mean. Practice: say avó/avô, ela/ele, sede (thirst) and sede (headquarters) aloud and record yourself.",
+      "why": "Portuguese has 7 oral vowels where Spanish has 5. Open and closed e and o change the word (avó is grandmother, avô is grandfather). Get these right and everything else sounds clearer.",
+      "proof": "Say avó and avô, ela and ele, and sou and só aloud so a tutor or a voice recording can hear the difference. Then say your own name and your family's names in Brazilian Portuguese.",
+      "use": "Your friend's grandmother is called vovó. If you say vovô, you are talking about the grandfather. Small sounds carry real meaning with family.",
+      "br": "Brazilian unstressed vowels are reduced much less than in Portugal. In European Portuguese they shrink or vanish, so telefone sounds like 't'lfon'. Learning Brazilian, you can say almost every vowel clearly.",
+      "es": "Spanish e and o are in between. Portuguese makes you choose: é as in 'bed', ê as in 'say' without the glide, ó as in 'law', ô as in 'go' without the glide.",
+      "mistake": {
+        "title": "Treating é/ê and ó/ô as the same sound",
+        "why": "Spanish speakers (and English speakers) flatten them, so avó and avô, or sede (thirst) and sede (headquarters), sound identical.",
+        "fix": "Learn the accent as an instruction: acute (é, ó) = open mouth, circumflex (ê, ô) = rounded and closed. Practise in pairs.",
+        "proof": "Read 10 minimal pairs aloud and have your tutor tell you which one you said."
+      },
+      "train": { "learn": "sons", "mistake": "sons" }
+    },
+    {
+      "id": "s2-nasals",
+      "title": "Nasal sounds: ão, ãe, õe, -m",
+      "pt": "Os sons nasais",
+      "requires": ["s1-vowels"],
+      "ref": "Cover: ã and õ, ão, ãe, õe, and vowel + m/n at the end of a syllable (bom, um, tem, sim, cantam). Practice: pão, mãe, bom, também, limão, avião, põe.",
+      "why": "Nasal vowels are in almost every sentence: não, são, mãe, bom, tem, também, um. They are the most obvious sign of a foreign accent.",
+      "proof": "Say não, mão, pão, mãe, bom, sim, também, com and um three times each, letting air go through your nose and not pronouncing a hard n or m at the end.",
+      "use": "Mãe (mother), não (no) and obrigado are said in the first 5 minutes. A clean nasal ão is the first thing family will notice and appreciate.",
+      "br": "Both varieties nasalise the same way, so this station is the same for Brazil and Portugal. Portugal tends to close some nasal vowels a little more, but you will be understood either way.",
+      "es": "Spanish n and m are always pronounced as consonants. In Portuguese the n or m after a vowel mostly just nasalises the vowel: bom is not 'bom' with a full m.",
+      "mistake": {
+        "title": "Pronouncing the final n, m or g",
+        "why": "Saying 'paon', 'mayn' or 'nown' with a hard consonant ending sounds foreign and changes the vowel quality.",
+        "fix": "Keep your tongue away from the roof of your mouth and your lips open. Pinch your nose while saying não: the sound should vibrate.",
+        "proof": "Record não, pão and mãe, then compare with a native recording."
+      },
+      "train": { "learn": "sons", "mistake": "sons" }
+    },
+    {
+      "id": "s3-rs",
+      "title": "The R sounds",
+      "pt": "O erre",
+      "requires": ["s1-vowels"],
+      "ref": "Cover: r between vowels (caro), rr and initial r (rato, carro), r at the end of a syllable (porta, falar, mulher). Practice: caro vs carro, 'Rio de Janeiro', 'rua', 'carne'.",
+      "why": "Caro (expensive) and carro (car) are different words. The rr is the sound people think of as Brazilian, and the final r in verbs shows up in every infinitive.",
+      "proof": "Say 'O carro é caro' and 'O rato roeu a roupa' slowly, then at normal speed. Your tutor should hear a tap in caro and a breathy h-like sound in carro and rato.",
+      "use": "Your friend's name or city may have an r. 'Rio', 'Roberto', 'Rafael' and 'Rodrigo' all start with the breathy r, not a Spanish roll.",
+      "br": "Brazilian initial r and rr is a breathy sound like an English h (a bit rougher in Rio), and a final r is often very weak or dropped in speech: falar sounds like 'falá'. In Portugal, rr is often a throaty French-style r.",
+      "es": "Do NOT roll the r. The Spanish rolled rr is understandable but sounds Spanish. Keep the single tap for r between vowels (caro, pero).",
+      "mistake": {
+        "title": "Rolling every r like in Spanish",
+        "why": "Rolled rr sounds like a Spanish accent in Brazilian Portuguese and can make words harder to place.",
+        "fix": "Use a quick tap for single r between vowels, and a soft h-sound for initial r and rr.",
+        "proof": "Say 'carro caro' ten times, recording yourself. The two r's must sound different."
+      },
+      "train": { "learn": "sons", "mistake": "sons" }
+    },
+    {
+      "id": "s4-consonants",
+      "title": "New consonants: lh, nh, ch, j, x, ç, s",
+      "pt": "As consoantes novas",
+      "requires": ["s1-vowels"],
+      "ref": "Cover: lh (filho), nh (banho), ch (chave), j and g before e/i (jogo, gente), x (xícara), ç (açaí), s between vowels (casa = z), v vs b. Practice: filho, banho, chave, jogo, gente, casa, cansado.",
+      "why": "A handful of letters work differently from Spanish and English. If you get them right early, you will read any word correctly on sight.",
+      "proof": "Read aloud: 'O filho do João tem uma casa na praia com um chuveiro, uma xícara e jogos.' Every lh, nh, ch, j, x, ç and s should be right.",
+      "use": "Names: João, Joaquim, Luciana, Gilberto, Beatriz, Thiago. You will say them dozens of times.",
+      "br": "These are the same in Brazil and Portugal, except final s: in Rio and most of Portugal it sounds like 'sh' (mesmo, três).",
+      "es": "j is not the Spanish j; it is the 's' in 'measure'. ch is 'sh', not 'ch'. lh is not Spanish ll. nh is the same as Spanish ñ. s between vowels is z (casa, rosa). v and b are different sounds, unlike in Spanish.",
+      "mistake": {
+        "title": "Reading with Spanish letter sounds",
+        "why": "Saying 'hoje' with a Spanish j or 'chave' with 'ch' makes words sound Spanish or unclear. Spanish also merges v and b.",
+        "fix": "Make a card for each letter with one example word and say it aloud daily for a week.",
+        "proof": "Read 10 words with all new consonants aloud and have someone check them."
+      },
+      "train": { "learn": "sons", "mistake": "sons" }
+    },
+    {
+      "id": "s5-chi-ji",
+      "title": "Brazilian ti, di, and final -l, -e, -o",
+      "pt": "Tchi, dji e o fim das palavras",
+      "requires": ["s2-nasals", "s3-rs", "s4-consonants"],
+      "ref": "Cover: ti → 'chi' and di → 'ji' in most of Brazil (tia, dia, cidade, gente), final unstressed e → 'ee' (leite, noite), final unstressed o → 'oo' (obrigado), final l → 'oo' (Brasil, sol). Practice: leite, dia, tia, Brasil, jornal.",
+      "why": "This is what makes Brazilian Portuguese sound Brazilian. Without it you are understood, but with it you sound natural to your friends.",
+      "proof": "Say 'A tia do Thiago mora na cidade' and 'Brasil' the Brazilian way, then explain to a tutor why dia is not 'dee-ah'.",
+      "use": "Obrigado / obrigada (thank you), Brasil, tudo bem, boa noite: you say these constantly.",
+      "br": "These rules hold for most of Brazil but not everywhere: parts of the Northeast and the South keep a plain t and d. In Portugal none of it applies: dia is closer to 'DEE-ah', and final -e is mostly silent.",
+      "es": "Spanish keeps t and d hard before i. Portuguese turns them into 'ch' and 'j' sounds in most of Brazil. Final -l is not a Spanish l but a w.",
+      "mistake": {
+        "title": "Saying ti and di like Spanish",
+        "why": "It marks you as a foreigner even if everything else is correct, and Brazilians sometimes mishear it as a different word.",
+        "fix": "Treat ti and di as single sounds: 'chee' and 'jee'. Also change final -l to a w sound.",
+        "proof": "Read ten words with ti/di and five with final l in a recording, then compare with a native."
+      },
+      "train": { "learn": "sons", "mistake": "sons" }
+    },
+    {
+      "id": "s6-stress",
+      "title": "Stress and accents",
+      "pt": "O acento",
+      "requires": ["s2-nasals"],
+      "ref": "Cover: default stress (second last syllable for words ending in a, e, o, s, m; last syllable for words ending in i, u, l, r, z), written accents that break the rule, ã/õ, ç. Practice: Brasil, falar, café, você, ônibus, número.",
+      "why": "Wrong stress changes words: sábia (wise) vs sabia (knew), or público (public) vs publico (I publish). Written accents tell you where to push.",
+      "proof": "Explain the stress rule using five words and say them correctly. Then read three new words and place the stress before you check.",
+      "use": "Names and places come with accents: José, Marcos, Brasília, São Paulo, Maranhão. Hearing and saying them right matters.",
+      "br": "Both countries now officially follow the 1990 spelling agreement, so only a few written differences remain (Brazil: fato, contato; Portugal: facto, contacto). Stress itself is the same.",
+      "es": "The stress rule is almost identical to Spanish. Accents differ though: Portuguese uses the circumflex (ê, ô, â) and the tilde (ã, õ), which Spanish does not.",
+      "mistake": {
+        "title": "Ignoring stress on words ending in -l, -r, -z",
+        "why": "Many learners stress the second last syllable by default. In Portuguese, a word ending in l, r or z is normally stressed on the last syllable.",
+        "fix": "Say the word, then clap on the stressed syllable. If the word ends in l, r or z and has no accent, stress the end.",
+        "proof": "Place stress on 10 unseen words and check with a dictionary."
+      },
+      "train": { "learn": "sons", "mistake": "sons" }
+    },
+    {
+      "id": "s7-rhythm",
+      "title": "Rhythm and linking words",
+      "pt": "O ritmo da fala",
+      "requires": ["s5-chi-ji", "s6-stress"],
+      "ref": "Cover: syllable-timed rhythm, linking final vowel + initial vowel (tudo bem sounds like 'tudubem'), dropping sounds in casual speech. Practice: read one short dialogue aloud five times at increasing speed.",
+      "why": "Reading words one by one sounds robotic and is hard to follow. Natural rhythm is what lets you understand fast speech too.",
+      "proof": "Record yourself reading a 60-second dialogue. A native listener should be able to follow without effort.",
+      "use": "In real conversations, words glue together: 'a gente' sounds just like 'agente'. The faster you can say phrases, the faster you can hear them.",
+      "br": "Brazilian Portuguese has a more musical, even rhythm. European Portuguese swallows unstressed vowels and sounds more clipped, which is why many Brazilians find it fast and hard to follow.",
+      "mistake": {
+        "title": "Pausing between every word",
+        "why": "Slow word-by-word reading does not match how people speak, so your ear never trains for real speech.",
+        "fix": "Practise phrases, not words. Chunk: 'eu não sei' (one unit), 'tudo bem' (one unit).",
+        "proof": "Say five common phrases as single flowing units."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "s8-regions",
+      "title": "Accents inside Brazil",
+      "pt": "Os sotaques",
+      "requires": ["s7-rhythm"],
+      "ref": "Cover: carioca (Rio, 'sh' for final s, strong chiado), paulista (clear and neutral), mineiro (swallowed endings: 'uai', 'trem'), nordestino (open vowels, no ti/di change in many places), gaúcho (often uses 'tu', says 'bah'). Practice: listen to one speaker from each region for 5 minutes.",
+      "why": "Your friends and family have a regional accent. Knowing what to expect stops you from thinking you misheard.",
+      "proof": "Listen to a 2-minute clip from three regions and say which differences you noticed.",
+      "use": "If your friends are from Minas, expect 'uai' and 'trem' for 'thing'. If they are from Rio, expect 'sh' endings and 'né?' everywhere.",
+      "br": "All Brazilian accents are understood across the country. TV and media lean towards a neutral paulista/carioca mix. European Portuguese is a bigger jump, covered in the Ouvir line.",
+      "mistake": {
+        "title": "Assuming one 'Brazilian accent'",
+        "why": "Brazil is a continent. A paulista, a carioca and a nordestino can sound very different.",
+        "fix": "Choose your target accent (neutral paulista or carioca is a safe default) and treat the others as listening practice.",
+        "proof": "Name two features of each accent and give one example word."
+      },
+      "train": { "learn": "sons", "mistake": "sons" }
+    }
+  ]
+}

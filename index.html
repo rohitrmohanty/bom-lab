@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1114" media="(prefers-color-scheme: dark)">
+<title>Bom Lab · Brazilian Portuguese</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='white' stroke='%23009c3b' stroke-width='8'/%3E%3Ctext x='32' y='44' font-size='32' font-weight='700' font-family='Arial' text-anchor='middle' fill='%23111'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+  /* ---------- tokens: light by default, dark when the phone is in dark mode ---------- */
+  :root {
+    --bg: #eef0f3;
+    --panel: #ffffff;
+    --panel-2: #f2f4f6;
+    --line: #d6dbe0;
+    --text: #14181d;
+    --muted: #5b6570;
+    --good: #1e8449;
+    --bad: #c62828;
+    --warn: #f5b301;
+    --warn-ink: #1a1a1a;
+    --accent: var(--text);
+    --on-accent: var(--panel);
+    --shadow: 0 1px 2px rgba(15, 20, 25, .06), 0 3px 10px rgba(15, 20, 25, .05);
+    --board: #15181b;
+    --led: #ffb300;
+    --led-2: #4fe08a;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1114;
+      --panel: #181c21;
+      --panel-2: #21262d;
+      --line: #313841;
+      --text: #eaedf0;
+      --muted: #98a2ad;
+      --good: #5cd18a;
+      --bad: #ff7b72;
+      --shadow: none;
+      --board: #0a0c0e;
+    }
+  }
+  /* The mistakes view is the "service alerts" view: signal amber everywhere. */
+  body.mistakes { --accent: var(--warn) !important; --on-accent: var(--warn-ink) !important; }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 var(--sans);
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 80px; }
+  .small { font-size: 13px; color: var(--muted); }
+  h1 { font: 700 26px/1.2 var(--sans); margin: 0; }
+  h2 { font: 700 15px var(--sans); margin: 0 0 8px; }
+
+  /* ---------- station nameplate header ---------- */
+  .plate {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    text-align: center; box-shadow: var(--shadow); margin-bottom: 8px;
+  }
+  .plate-kana { font-size: 13px; color: var(--muted); padding-top: 14px; letter-spacing: .2em; }
+  .plate-jp { font: 700 clamp(28px, 8vw, 40px)/1.15 var(--sans); letter-spacing: .01em; padding: 0 12px; }
+  .plate-en { font: 600 15px var(--sans); color: var(--muted); padding: 2px 0 12px; letter-spacing: .04em; }
+  .stripes { display: flex; height: 10px; }
+  .stripes i { flex: 1; }
+  .sub { color: var(--muted); margin: 0 2px 16px; font-size: 14px; }
+
+  /* ---------- view switch ---------- */
+  .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin-bottom: 16px; }
+  .seg button { background: none; border: 0; padding: 7px 16px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 600; }
+  .seg button.on { background: var(--accent); color: var(--on-accent); }
+
+  /* ---------- cards ---------- */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .bar { height: 8px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s; }
+  .count { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  /* ---------- departure board (always dark, like the real ones) ---------- */
+  .board {
+    background: var(--board); color: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+    border: 1px solid #2a2f35; font-family: var(--mono);
+  }
+  .b-head { display: flex; justify-content: space-between; font: 700 12px var(--sans); letter-spacing: .12em; color: #9aa3ad; margin-bottom: 10px; }
+  .b-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px dashed #2f353c; }
+  .b-row:first-of-type { border-top: 0; }
+  .b-lbl { font: 600 14px/1.25 var(--sans); color: #fff; }
+  .b-lbl small { display: block; font-size: 11px; color: #8a939c; font-weight: 400; }
+  .b-big { color: var(--led); font: 700 38px/1 var(--mono); text-shadow: 0 0 10px rgba(255, 179, 0, .35); }
+  .b-big small { font-size: 14px; margin-left: 6px; text-shadow: none; }
+  .board input[type=date] {
+    background: transparent; border: 1px solid #3a4148; border-radius: 6px; color: var(--led);
+    font: 600 15px var(--mono); padding: 6px 8px; color-scheme: dark;
+  }
+  .b-tick { color: var(--led-2); font-size: 13px; line-height: 1.45; padding-top: 10px; border-top: 1px dashed #2f353c; }
+
+  /* ---------- line symbols and station numbers ---------- */
+  .lbadge {
+    flex: none; width: 36px; height: 36px; border-radius: 50%; border: 5px solid var(--c);
+    background: var(--panel); display: grid; place-items: center; font: 800 16px/1 var(--sans); color: var(--text);
+  }
+  .stn {
+    flex: none; width: 44px; height: 44px; border: 4px solid var(--c); border-radius: 10px; background: var(--panel);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; color: var(--text);
+    position: relative; z-index: 1;
+  }
+  .stn span { font: 700 10px var(--sans); }
+  .stn b { font: 800 17px var(--sans); font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .stn.done { background: var(--c); color: var(--ci); }
+  .stn.locked { border-color: var(--line); color: var(--muted); }
+  .mini {
+    display: inline-flex; align-items: center; border: 2px solid var(--c); border-radius: 5px; padding: 0 4px;
+    font: 700 11px/16px var(--sans); background: var(--panel); color: var(--text); white-space: nowrap;
+  }
+  .mini.ok { background: var(--c); color: var(--ci); }
+
+  /* ---------- home: lines ---------- */
+  .lines-h { display: flex; align-items: baseline; gap: 8px; margin: 22px 2px 10px; }
+  .lines-h span { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .lcard {
+    display: block; text-decoration: none; background: var(--panel); border: 1px solid var(--line);
+    border-left: 6px solid var(--c); border-radius: 14px; padding: 14px 16px 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .lcard:hover, .lcard:active { border-color: var(--c); }
+  .lc-top { display: flex; align-items: center; gap: 12px; }
+  .lc-name { flex: 1; min-width: 0; }
+  .lc-name .name { font: 700 17px/1.25 var(--sans); }
+  .lc-name .jp { font-size: 13px; color: var(--muted); }
+  .cnt { font: 800 20px var(--sans); font-variant-numeric: tabular-nums; }
+  .cnt small { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .lcard p { margin: 8px 0 14px; font-size: 14px; color: var(--muted); }
+  .mline { position: relative; display: flex; justify-content: space-between; align-items: center; height: 14px; }
+  .mline::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--c); border-radius: 2px; opacity: .35; }
+  .mline i { position: relative; width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--c); background: var(--panel); }
+  .mline i.on { background: var(--c); }
+
+  /* ---------- line page ---------- */
+  .back { display: block; margin-bottom: 12px; color: var(--muted); text-decoration: none; font-size: 14px; }
+  .back:hover { color: var(--text); }
+  .linehead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .linehead .lbadge { width: 48px; height: 48px; border-width: 6px; font-size: 21px; }
+  .linehead .jp { color: var(--muted); font-size: 14px; }
+  .why { font-size: 14px; color: var(--muted); margin: 10px 0 16px; }
+  a.act { display: block; text-align: center; text-decoration: none; }
+
+  .route { list-style: none; margin: 8px 0 0; padding: 0; }
+  .stop { position: relative; }
+  .stop > button {
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: none; border: 0;
+    padding: 9px 6px 9px 0; border-radius: 12px; position: relative;
+  }
+  .stop > button:hover .info .t { text-decoration: underline; }
+  /* the rail: two halves so the travelled part can be solid and the rest faded */
+  .rail { position: absolute; left: 20px; width: 6px; background: var(--c); opacity: .3; }
+  .rail.top { top: 0; height: 50%; }
+  .rail.bot { top: 50%; height: 50%; }
+  .stop.first .rail.top, .stop.last .rail.bot { display: none; }
+  @media (prefers-color-scheme: dark) { .rail { opacity: .42; } }
+  .stop.t-on .rail.top, .stop.b-on .rail.bot { opacity: 1; }
+  .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .info .t { font: 700 15px/1.3 var(--sans); }
+  .info .sjp { font-size: 13px; color: var(--muted); }
+  .info .glyphs { font-size: 14px; letter-spacing: .1em; color: var(--muted); }
+  .xfer { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 3px; font-size: 12px; color: var(--muted); }
+  .stop.locked .info { opacity: .6; }
+  .tag {
+    flex: none; background: var(--accent); color: var(--on-accent); border-radius: 6px; padding: 3px 7px;
+    font: 700 12px/1.1 var(--sans); text-align: center;
+  }
+  .tag small { display: block; font-size: 9px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .alert-ic { flex: none; background: var(--warn); color: var(--warn-ink); border-radius: 6px; font: 800 13px/1 var(--sans); padding: 5px 7px; }
+
+  /* ---------- detail sheet ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .5); display: none; z-index: 10; }
+  .overlay.open { display: block; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; max-height: 90vh; overflow-y: auto; z-index: 11;
+    background: var(--bg); border-radius: 18px 18px 0 0;
+    padding: 8px 16px calc(24px + env(safe-area-inset-bottom)); display: none; max-width: 720px; margin: 0 auto;
+  }
+  .sheet.open { display: block; }
+  .sheet-top { display: flex; justify-content: center; position: relative; height: 34px; }
+  .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin-top: 6px; }
+  .x { position: absolute; right: 0; top: 0; background: var(--panel-2); border: 0; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; line-height: 1; }
+
+  .sign { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  .sign-top { display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px; }
+  .sign-name { flex: 1; min-width: 0; text-align: center; }
+  .sign-jp { font: 700 clamp(20px, 6vw, 28px)/1.2 var(--sans); letter-spacing: 0; overflow-wrap: anywhere; }
+  .sign-en { font: 600 15px/1.3 var(--sans); color: var(--muted); margin-top: 3px; }
+  .sign-band { height: 10px; background: var(--c); }
+  .sign-nav { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px 10px; font-size: 13px; line-height: 1.3; }
+  .sign-nav > * { max-width: 48%; background: none; border: 0; padding: 2px 0; text-align: left; color: var(--text); }
+  .sign-nav .nx { text-align: right; margin-left: auto; }
+  .sign-nav small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; margin-bottom: 1px; }
+  .sign-nav .term { color: var(--muted); }
+  .sign .glyphs { text-align: center; font-size: 24px; letter-spacing: .14em; padding: 0 12px 12px; }
+
+  .alert { background: var(--warn); color: var(--warn-ink); border-radius: 10px; padding: 10px 12px; margin-top: 12px; font-size: 14px; }
+  .alert b { margin-right: 6px; }
+  .alert h3 { margin: 2px 0 0; font: 700 18px/1.3 var(--sans); }
+  .body { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin-top: 12px; }
+  .body h4 { margin: 14px 0 3px; font: 700 12px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .body p { margin: 0; font-size: 15px; }
+  .contrast { border-left: 4px solid var(--accent); background: var(--panel-2); border-radius: 0 10px 10px 0; padding: 2px 12px 8px; margin: 14px 0 0; }
+  .contrast.es { border-left-color: #c60b1e; }
+  .contrast h4 { margin-top: 10px !important; }
+  .ref { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+  .reqs { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .req { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .req .ok-t { color: var(--good); font-weight: 700; }
+  .lockmsg { background: var(--panel-2); border-radius: 8px; padding: 8px 10px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+  .act {
+    display: block; margin-top: 14px; width: 100%; padding: 13px; border-radius: 10px; border: 0;
+    background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 16px;
+  }
+  .act.undo { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+  .act:disabled { opacity: .45; cursor: default; }
+
+  footer { margin-top: 26px; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+  textarea {
+    width: 100%; height: 110px; margin: 10px 0 8px; background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px; font: 12px/1.4 var(--mono); padding: 8px;
+  }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tools button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-size: 13px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .err { color: var(--bad); padding: 20px; }
+
+  /* ---------- kana trainer ---------- */
+  .bhead h1 .jp { color: var(--muted); font-weight: 400; font-size: 18px; }
+  .lbl { font: 700 12px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 16px 0 6px; }
+  .card > .lbl:first-child { margin-top: 0; }
+  .seg.sm { margin-bottom: 0; flex-wrap: wrap; }
+  .seg.sm button { padding: 6px 14px; }
+  .desc { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+  .pill.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pill .kana { font-size: 18px; }
+  .linkbtn { background: none; border: 0; color: var(--muted); font-size: 12px; text-decoration: underline; padding: 2px 4px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .sec-t { font-size: 13px; color: var(--muted); margin: 12px 0 5px; }
+  .kgrid { display: grid; gap: 4px; }
+  .cell { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 0 3px; text-align: center; line-height: 1.15; min-height: 50px; }
+  .cell b { display: block; font: 500 22px var(--sans); }
+  .cell small { font-size: 11px; color: var(--muted); }
+  .cell.blank { visibility: hidden; }
+  .cell.weak, .legend .weak { border-color: var(--bad); background: rgba(214, 48, 40, .16); }
+  .cell.shaky, .legend .shaky { border-color: var(--warn); background: rgba(245, 179, 1, .2); }
+  .cell.strong, .legend .strong { border-color: var(--good); background: rgba(40, 170, 90, .17); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--line); background: var(--panel-2); }
+  .qtop { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .qtop .linkbtn { font-size: 14px; }
+  .qcard { text-align: center; padding: 22px 16px; margin-top: 14px; border-top: 10px solid var(--accent); }
+  .qprompt { font: 500 96px/1.15 var(--sans); min-height: 110px; }
+  .qprompt.roma { font: 700 56px/1.9 var(--sans); }
+  .qopts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .opt { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 6px; font-size: 22px; min-height: 64px; }
+  .opt.kana { font-size: 34px; }
+  .qprompt.veiled { display: flex; align-items: center; justify-content: center; }
+  .reveal { font: 600 17px/1 var(--sans); padding: 18px 26px; border-radius: 999px; border: 2px dashed var(--accent); background: transparent; color: var(--text); cursor: pointer; }
+  .reveal:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .qopts.waiting .opt { cursor: default; }
+  .qprompt.word { font-size: clamp(30px, 12vw, 60px); line-height: 1.8; overflow-wrap: anywhere; }
+  .qprompt.word.roma { font-size: clamp(26px, 9vw, 44px); line-height: 2.2; }
+  .opt.w { font-size: 18px; overflow-wrap: anywhere; padding: 12px 8px; }
+  .opt.w.kana { font-size: 22px; }
+  .wgrid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .cell.wcell { min-height: 0; padding: 5px 10px 4px; text-align: left; }
+  .cell.wcell b { font-size: 17px; font-weight: 500; }
+  .opt.right { background: rgba(40, 170, 90, .22); border-color: var(--good); }
+  .opt.wrong { background: rgba(214, 48, 40, .2); border-color: var(--bad); }
+  #qform { display: flex; gap: 8px; margin-top: 18px; }
+  #qin { flex: 1; min-width: 0; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: 22px var(--sans); padding: 12px; text-align: center; }
+  #qform button { background: var(--accent); border: 0; border-radius: 10px; padding: 0 18px; color: var(--on-accent); font-weight: 700; }
+  .qfb { min-height: 24px; margin-top: 14px; font-size: 16px; }
+  .qfb.good { color: var(--good); }
+  .qfb.bad { color: var(--bad); }
+  .big { font: 800 48px/1 var(--sans); color: var(--text); }
+  .today { border-top: 6px solid var(--accent); }
+  .today h2 .jp { color: var(--muted); font-weight: 400; }
+  .today-n { font-size: 17px; margin: 4px 0 2px; }
+  .today-n .kana { font-size: 20px; letter-spacing: .08em; }
+  .mix { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mix .pill .kana { font-size: 18px; }
+  .meet { padding: 6px 12px; }
+  .meet-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 2px; }
+  .meet-row:last-child { border-bottom: 0; }
+  .meet-row b { font: 500 44px/1 var(--sans); min-width: 52px; text-align: center; }
+  .meet-row .mr { display: block; font-weight: 700; font-size: 15px; }
+  .meet-row .mm { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .qmemo { text-align: left; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 8px; }
+  .qmemo div { margin-top: 6px; }
+  .qmemo .kana { font-size: 20px; color: var(--text); margin-right: 6px; vertical-align: -2px; }
+  .chart-memo { margin: 0 0 8px; min-height: 0; }
+  .kana.slip { font-size: 18px; color: var(--text); letter-spacing: .1em; }
+
+  /* ---------- progress page ---------- */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
+  .tl { font-size: 13px; color: var(--muted); }
+  .tv { font: 700 26px/1.2 var(--sans); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .tn { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .cov { margin-top: 10px; }
+  .cov-h { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .cov-h span:last-child { color: var(--muted); }
+  .cov-bar { display: flex; gap: 2px; height: 10px; background: var(--panel-2); border-radius: 5px; overflow: hidden; }
+  .cov-bar i { display: block; height: 100%; }
+  .cov-bar .cs, .legend .ls { background: var(--accent); }
+  .cov-bar .cm, .legend .lm { background: var(--accent); opacity: .35; }
+  @media (prefers-color-scheme: dark) { .cov-bar .cm, .legend .lm { opacity: .5; } }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart svg:focus { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+  .c-grid { stroke: var(--line); stroke-width: 1; }
+  .c-axis { fill: var(--muted); font: 11px var(--sans); }
+  .c-end { fill: var(--text); font: 600 12px var(--sans); }
+  .c-bar { fill: var(--accent); }
+  .c-bar.hot { opacity: .75; }
+  .c-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .c-dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+  .c-dot.hot { r: 6; }
+  .c-ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .c-cross { stroke: var(--muted); stroke-width: 1; }
+  .ctip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; box-shadow: 0 4px 14px rgba(0,0,0,.15); white-space: nowrap; z-index: 2; }
+  .ct1 { font-weight: 700; font-size: 14px; }
+  .ct2 { font-size: 12px; color: var(--muted); }
+  .ptable summary { font-size: 14px; color: var(--muted); }
+  .ptable table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .ptable th, .ptable td { text-align: right; padding: 5px 4px; border-bottom: 1px solid var(--line); }
+  .ptable th:first-child, .ptable td:first-child { text-align: left; }
+  .ptable th { color: var(--muted); font-weight: 600; }
+
+  /* ---------- sync ---------- */
+  .sync-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .sync-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); margin-right: 7px; vertical-align: 1px; }
+  .sync-dot.ok { background: var(--good); }
+  .sync-dot.warn { background: var(--warn); }
+  .sync-dot.bad { background: var(--bad); }
+  .sync-form { display: flex; gap: 8px; margin-top: 10px; }
+  .sync-form.col { flex-direction: column; }
+  .sync-btns { display: flex; gap: 8px; }
+  .sync-btns .sbtn { flex: 1; padding: 10px 14px; }
+  .sync-form input { flex: 1; min-width: 0; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font: 16px var(--sans); padding: 9px 10px; }
+  .sbtn { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .sbtn.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); font-weight: 600; }
+  .sync-msg { font-size: 13px; margin-top: 8px; color: var(--muted); }
+  .sync-msg.bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="small">Loading…</p></div>
+<div class="overlay" id="overlay"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+
+<script src="cards.js"></script>
+<script src="trainer.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---------- storage (falls back to memory if localStorage is blocked) ----------
+  var KEY = "bomLab.v1";
+  var mem = null;
+  function load() {
+    try { var s = localStorage.getItem(KEY); if (s) return JSON.parse(s); } catch (e) { if (mem) return mem; }
+    return mem || { done: {}, fixed: {}, trip: "" };
+  }
+  // saveLocal keeps a copy in this browser; save also tells sync that something changed.
+  function saveLocal(st) {
+    mem = st;
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  function save(st) {
+    st.updatedAt = Date.now();
+    saveLocal(st);
+    if (window.Sync) window.Sync.changed();
+  }
+  // Record when a station mark or the trip date last changed, so sync can tell which change is newer.
+  function stampNow(key) { state.stamp = state.stamp || {}; state.stamp[key] = Date.now(); }
+  // When the whole state is replaced (restore or reset), stamp every mark either version had.
+  function stampAll(before, after) {
+    var now = Date.now(), st = after.stamp = Object.assign({}, before.stamp || {}, after.stamp || {});
+    ["done", "fixed"].forEach(function (bag) {
+      Object.keys(Object.assign({}, before[bag] || {}, after[bag] || {})).forEach(function (id) { st[bag + ":" + id] = now; });
+    });
+    st.trip = now;
+  }
+  var state = load();
+  state.done = state.done || {}; state.fixed = state.fixed || {}; state.trip = state.trip || "";
+  state.cards = state.cards || {};
+  state.stamp = state.stamp || {};
+  // What the trainer sees: always the current state object, even after a reset or a restore.
+  var ctx = {
+    get state() { return state; },
+    save: function () { save(state); },
+    esc: function (s) { return esc(s); },
+    logRound: function (r, answers) { if (window.Sync) window.Sync.logRound(r, answers); },
+    confusions: function () { return window.Sync ? window.Sync.confusions() : Promise.resolve([]); },
+    station: function (id) { var n = nodeById[id]; return n ? { no: n.no, title: n.title } : null; },
+    progressData: function () { return window.Sync ? window.Sync.progressData() : Promise.resolve(null); }
+  };
+
+  // ---------- data ----------
+  var manifest, branches = [], nodeById = {}, branchOf = {};
+  var app = document.getElementById("app");
+  var sheet = document.getElementById("sheet");
+  var overlay = document.getElementById("overlay");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  // Stations are numbered in the order they appear in each line's data file.
+  function loadAll() {
+    return fetch("skills.json").then(function (r) { return r.json(); }).then(function (m) {
+      manifest = m;
+      return Promise.all(m.branches.map(function (b) {
+        return fetch(b.file).then(function (r) { return r.json(); }).then(function (d) {
+          b.nodes = d.nodes;
+          b.code = b.code || b.id.charAt(0).toUpperCase();
+          b.color = b.color || "#888888";
+          b.ink = b.ink || "#ffffff";
+          d.nodes.forEach(function (n, i) { nodeById[n.id] = n; branchOf[n.id] = b; n.num = pad(i + 1); n.no = b.code + n.num; });
+          return b;
+        });
+      }));
+    }).then(function (bs) { branches = bs; });
+  }
+
+  // ---------- helpers ----------
+  var mistakes = function () { return document.body.classList.contains("mistakes"); };
+  function isDone(id) { return mistakes() ? !!state.fixed[id] : !!state.done[id]; }
+  function unlocked(n) {
+    return (n.requires || []).every(function (rid) { return !nodeById[rid] || state.done[rid]; });
+  }
+  function branchCount(b) {
+    var d = 0;
+    b.nodes.forEach(function (n) { if (isDone(n.id)) d++; });
+    return { done: d, total: b.nodes.length };
+  }
+  function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+  function lineVars(b) { return 'style="--c:' + esc(b.color) + ';--ci:' + esc(b.ink) + '"'; }
+  function stn(n, cls) {
+    var b = branchOf[n.id];
+    return '<span class="stn ' + (cls || "") + '" ' + lineVars(b) + '><span>' + esc(b.code) + '</span><b>' + n.num + '</b></span>';
+  }
+  function mini(id) {
+    var r = nodeById[id], b = branchOf[id];
+    return '<span class="mini' + (state.done[id] ? " ok" : "") + '" ' + lineVars(b) + '>' + esc(r.no) + '</span>';
+  }
+  // Buttons and highlights take the colour of the line you are on.
+  function paint(b) {
+    var s = document.body.style;
+    if (b) { s.setProperty("--accent", b.color); s.setProperty("--on-accent", b.ink); }
+    else { s.removeProperty("--accent"); s.removeProperty("--on-accent"); }
+  }
+
+  // ---------- routing ----------
+  // #  home, #grammar  line, #mistakes  home in mistakes view, #grammar-mistakes  line in mistakes view,
+  // #train  kana trainer, #train/h-look  trainer with a preset
+  function route(keepScroll) {
+    if (!manifest) return;  // the data is still loading; boot calls route() when it is ready
+    var y = window.scrollY;
+    var h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    closeSheet();
+    if (/^train(\/|$)/.test(h)) {
+      document.body.classList.remove("mistakes");
+      paint(branches.filter(function (x) { return x.id === "sons"; })[0]);
+      window.PtTrainer.render(app, ctx, h.split("/")[1]);
+      window.scrollTo(0, 0);
+      return;
+    }
+    var m = /-?mistakes$/.test(h);
+    var id = h.replace(/-?mistakes$/, "");
+    document.body.classList.toggle("mistakes", m);
+    var b = branches.filter(function (x) { return x.id === id; })[0];
+    paint(b);
+    if (b) renderBranch(b); else renderHome();
+    window.scrollTo(0, keepScroll === true ? y : 0);
+  }
+
+  // ---------- sync ----------
+  // When sync brings in changes from another device, redraw the home or line page in place. The trainer
+  // and an open station sheet are left alone; they read the new state on their next step.
+  function refresh() {
+    if (sheet.classList.contains("open") || /^#train/.test(location.hash)) return;
+    route(true);
+  }
+
+  var syncErr = "", syncBusy = false;
+  function ago(t) {
+    var s = Math.round((Date.now() - t) / 1000);
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.round(s / 60) + " min ago";
+    if (s < 86400) return Math.round(s / 3600) + " h ago";
+    return Math.round(s / 86400) + " days ago";
+  }
+  function renderSync() {
+    var el = document.getElementById("synccard");
+    if (!el || !window.Sync) return;
+    var i = window.Sync.info(), h = "";
+    var head = function (dot, text) { return '<div class="sync-row"><h2 style="margin:0"><span class="sync-dot ' + dot + '"></span>' + text + '</h2>'; };
+    if (i.status === "unconfigured" || i.status === "off") {
+      h = head("", "Saved on this device only") + '</div>' +
+        '<p class="sync-msg">Sync isn\'t set up yet. Follow "Sync with Supabase" in the README to keep your progress on every device.</p>';
+    } else if (i.status === "loading") {
+      h = head("", "Starting sync…") + '</div>';
+    } else if (i.status === "signedout") {
+      h = head("warn", "Sign in to sync") + '</div>' +
+        '<p class="sync-msg">' + esc(i.message || "Your progress is saved on this device. Sign in to keep it on every device.") + '</p>';
+      h += '<form class="sync-form col" id="sync-login">' +
+        '<input type="email" id="sync-addr" name="email" autocomplete="username" placeholder="Email" value="' + esc(i.savedEmail) + '" aria-label="Email">' +
+        '<input type="password" id="sync-pw" name="password" autocomplete="current-password" placeholder="Password" aria-label="Password">' +
+        '<div class="sync-btns"><button class="sbtn" ' + (syncBusy ? "disabled" : "") + '>' + (syncBusy ? "Signing in…" : "Sign in") + '</button></div></form>' +
+        '<p class="sync-msg">Use the email and password from your Supabase project (Authentication, Users). Your browser or password manager can save them.</p>';
+    } else {
+      var label = { syncing: "Syncing…", synced: "Synced " + ago(i.lastSynced), offline: "Not synced right now", error: "Sync problem" }[i.status] || i.status;
+      var dot = { synced: "ok", syncing: "ok", offline: "warn", error: "bad" }[i.status] || "";
+      h = head(dot, label) + '<span><button class="sbtn ghost" id="sync-now">Sync now</button> <button class="sbtn ghost" id="sync-out">Sign out</button></span></div>' +
+        '<p class="sync-msg">' + esc(i.email) + (i.queued ? " · " + i.queued + " trainer round" + (i.queued > 1 ? "s" : "") + " waiting to upload" : "") + '</p>' +
+        (i.message ? '<p class="sync-msg ' + (i.status === "error" ? "bad" : "") + '">' + esc(i.message) + '</p>' : "");
+    }
+    if (syncErr) h += '<p class="sync-msg bad">' + esc(syncErr) + '</p>';
+    el.innerHTML = h;
+
+    var login = document.getElementById("sync-login");
+    var go = function (action) {
+      var email = document.getElementById("sync-addr").value, pw = document.getElementById("sync-pw").value;
+      syncBusy = true; syncErr = ""; renderSync();
+      window.Sync[action](email, pw)
+        .then(function () {}, function (err) { syncErr = err.message; })
+        .then(function () { syncBusy = false; renderSync(); });
+    };
+    if (login) login.onsubmit = function (e) { e.preventDefault(); go("signIn"); };
+    var now = document.getElementById("sync-now");
+    if (now) now.onclick = function () { syncErr = ""; window.Sync.pull(); };
+    var out = document.getElementById("sync-out");
+    if (out) out.onclick = function () { syncErr = ""; window.Sync.signOut(); };
+  }
+
+  var syncHooks = {
+    getState: function () { return state; },
+    setState: function (s) { state = s; state.stamp = state.stamp || {}; state.cards = state.cards || {}; saveLocal(state); refresh(); },
+    onStatus: renderSync
+  };
+  function currentBranchId() {
+    return decodeURIComponent(location.hash.replace(/^#/, "")).replace(/-?mistakes$/, "");
+  }
+
+  function segHtml() {
+    var m = mistakes();
+    return '<div class="seg" role="tablist">' +
+      '<button data-view="learn" class="' + (m ? "" : "on") + '">Learn</button>' +
+      '<button data-view="mistakes" class="' + (m ? "on" : "") + '">⚠ Common mistakes</button></div>';
+  }
+  function wireCommon() {
+    Array.prototype.forEach.call(app.querySelectorAll("[data-view]"), function (el) {
+      el.addEventListener("click", function () {
+        var want = el.getAttribute("data-view") === "mistakes";
+        var id = currentBranchId();
+        location.hash = id ? (id + (want ? "-mistakes" : "")) : (want ? "mistakes" : "");
+        if (!location.hash) route();
+      });
+    });
+  }
+
+  // ---------- home ----------
+  function daysLeft() {
+    if (!state.trip) return null;
+    var t = new Date(state.trip + "T00:00:00"), now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return Math.round((t - now) / 86400000);
+  }
+  function paceText() {
+    var g = branches.filter(function (x) { return x.id === "gramatica"; })[0];
+    var left = (g ? g.nodes : []).filter(function (n) { return !state.done[n.id]; }).length;
+    var d = daysLeft();
+    if (left === 0) return "All 12 grammar stations done. Spend your time on the Família and Ouvir lines.";
+    if (d == null) return left + " grammar stations left. Pick the date you next see them for a pace.";
+    if (d < 0) return "That date has passed. Pick the next one.";
+    var weeks = Math.max(1, Math.floor(d / 7) - 2);
+    var per = weeks / left;
+    var txt = per >= 1 ? (per.toFixed(1).replace(/\.0$/, "") + " weeks per station") : "under a week per station";
+    return left + " grammar stations left and about " + weeks + " weeks, keeping 2 weeks spare for speaking practice: " + txt + ".";
+  }
+
+  function renderHome() {
+    var m = mistakes();
+    var meta = manifest.meta;
+    var total = 0, done = 0;
+    branches.forEach(function (b) { var c = branchCount(b); total += c.total; done += c.done; });
+    var dl = daysLeft();
+
+    var h = '<header class="plate">' +
+      '<div class="plate-kana">' + esc(meta.kicker) + '</div>' +
+      '<div class="plate-jp">' + esc(meta.title) + '</div>' +
+      '<div class="plate-en">' + esc(meta.pt) + '</div>' +
+      '<div class="stripes">' + branches.map(function (b) { return '<i style="background:' + esc(b.color) + '"></i>'; }).join("") + '</div>' +
+      '</header><p class="sub">' + esc(meta.subtitle) + '</p>' + segHtml();
+
+    h += '<div class="card"><h2>The goal · A meta</h2><p style="margin:0 0 12px;font-size:14px">' + esc(meta.goal) + '</p>' +
+      '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="tripdate" class="small">Next time you see them</label>' +
+      '<input type="date" id="tripdate" value="' + esc(state.trip) + '" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)">' +
+      (dl == null ? '' : '<b>' + Math.max(dl, 0) + ' days</b>') + '</div>' +
+      '<p class="count">' + esc(paceText()) + '</p></div>';
+
+    h += '<div class="card"><h2>' + (m ? "Alerts cleared" : "Stations passed") + '</h2>' +
+      '<div class="bar"><i style="width:' + pct(done, total) + '%"></i></div>' +
+      '<div class="count">' + done + ' of ' + total + (m ? " mistakes fixed" : " stations") + '</div></div>';
+
+    var ts = window.PtTrainer.summary(state);
+    var sons = branches.filter(function (x) { return x.id === "sons"; })[0] || branches[0];
+    h += '<a class="lcard" href="#train" ' + lineVars(sons) + '><div class="lc-top"><span class="lbadge">T</span>' +
+      '<div class="lc-name"><div class="name">Trainer</div><div class="jp">treino · false friends, sounds, verbs, placement test</div></div></div>' +
+      '<p>' + (ts.due || ts.fresh
+        ? '<b>Today:</b> ' + [ts.due ? ts.due + ' to review' : '', ts.fresh ? ts.fresh + ' new' : ''].filter(Boolean).join(' · ')
+        : 'All caught up' + (ts.next ? '. Next review ' + esc(ts.next) : '') + '.') +
+      (ts.place ? '' : ' <b>Start with the placement test.</b>') + '</p>' +
+      '<div class="count">' + ts.strong + ' of ' + ts.total + ' cards strong' +
+      (ts.place ? ' · placement ' + ts.place.score + ' / ' + ts.place.total : '') + '</div></a>';
+
+    h += '<h2 class="lines-h">Lines <span>linhas</span></h2>';
+    branches.forEach(function (b) {
+      var c = branchCount(b);
+      h += '<a class="lcard" href="#' + b.id + (m ? "-mistakes" : "") + '" ' + lineVars(b) + '>' +
+        '<div class="lc-top"><span class="lbadge">' + esc(b.code) + '</span>' +
+        '<div class="lc-name"><div class="name">' + esc(b.title) + '</div><div class="jp">' + esc(b.pt) + '</div></div>' +
+        '<span class="cnt">' + c.done + '<small> / ' + c.total + '</small></span></div>' +
+        '<p>' + esc(b.desc) + '</p>' +
+        '<div class="mline" aria-hidden="true">' + b.nodes.map(function (n) { return '<i class="' + (isDone(n.id) ? "on" : "") + '"></i>'; }).join("") + '</div></a>';
+    });
+
+    h += '<footer><details><summary>Backup and reset</summary>' +
+      '<p class="note">Your ticks and trainer scores are saved in this browser only. Copy the backup text to keep it, or paste it here on another device and press Load.</p>' +
+      '<textarea id="backup" spellcheck="false"></textarea>' +
+      '<div class="tools"><button id="b-export">Show backup</button><button id="b-copy">Copy</button><button id="b-import">Load</button><button id="b-reset">Reset all</button></div>' +
+      '<p class="note">' + esc(meta.note) + '</p></details></footer>';
+
+    app.innerHTML = h;
+    wireCommon();
+    renderSync();
+
+    var td = document.getElementById("tripdate");
+    td.addEventListener("change", function () { state.trip = td.value; stampNow("trip"); save(state); renderHome(); });
+
+    var ta = document.getElementById("backup");
+    document.getElementById("b-export").onclick = function () { ta.value = JSON.stringify(state); };
+    document.getElementById("b-copy").onclick = function () {
+      ta.value = JSON.stringify(state); ta.select();
+      try { navigator.clipboard.writeText(ta.value); } catch (e) { document.execCommand("copy"); }
+    };
+    document.getElementById("b-import").onclick = function () {
+      try {
+        var s = JSON.parse(ta.value);
+        if (!s || typeof s !== "object") throw 0;
+        var restored = { done: s.done || {}, fixed: s.fixed || {}, trip: s.trip || "", cards: s.cards || {}, place: s.place || null, speak: !!s.speak, stamp: {} };
+        stampAll(state, restored);
+        state = restored;
+        save(state); renderHome();
+      } catch (e) { alert("That doesn't look like a backup."); }
+    };
+    document.getElementById("b-reset").onclick = function () {
+      if (confirm("Clear all ticks, trainer scores and the date?")) {
+        var cleared = { done: {}, fixed: {}, trip: "", cards: {}, place: null, speak: !!state.speak, stamp: {} };
+        stampAll(state, cleared); state = cleared; save(state); renderHome();
+      }
+    };
+  }
+
+  // ---------- line page ----------
+  function renderBranch(b) {
+    var m = mistakes();
+    var c = branchCount(b);
+    var h = '<a class="back" href="#' + (m ? "mistakes" : "") + '">← All lines</a>' + segHtml() +
+      '<div class="linehead" ' + lineVars(b) + '><span class="lbadge">' + esc(b.code) + '</span>' +
+      '<div><h1>' + esc(b.title) + '</h1><div class="jp">' + esc(b.pt) + ' · ' + esc(b.code) + ' line</div></div></div>' +
+      '<div class="bar"><i style="width:' + pct(c.done, c.total) + '%"></i></div>' +
+      '<div class="count">' + c.done + ' of ' + c.total + (m ? " mistakes fixed" : " stations passed") + '</div>' +
+      '<p class="why">' + esc(m ? "Each stop shows the mistake learners usually make at that point, how to fix it, and how to prove you have." : b.why) + '</p>';
+    if (b.id === "sons" || b.id === "cuidado") h += '<a class="act" style="margin:0 0 16px" href="#train">Open the trainer</a>';
+
+    // The next stop is the first one not done, preferring one whose prerequisites are done.
+    var open = b.nodes.filter(function (n) { return !isDone(n.id); });
+    var nextStop = m ? null : (open.filter(unlocked)[0] || open[0]);
+
+    h += '<ol class="route" ' + lineVars(b) + '>';
+    b.nodes.forEach(function (n, i) {
+      var d = isDone(n.id);
+      var prevD = i > 0 && isDone(b.nodes[i - 1].id);
+      var nextD = i < b.nodes.length - 1 && isDone(b.nodes[i + 1].id);
+      var st = d ? "done" : (m || unlocked(n) ? "avail" : "locked");
+      var cls = "stop " + st + (i === 0 ? " first" : "") + (i === b.nodes.length - 1 ? " last" : "") +
+        (d && prevD ? " t-on" : "") + (d && nextD ? " b-on" : "");
+      var xfer = (n.requires || []).filter(function (rid) { return nodeById[rid] && branchOf[rid] !== b; });
+
+      h += '<li class="' + cls + '"><button data-node="' + esc(n.id) + '">' +
+        '<span class="rail top"></span><span class="rail bot"></span>' + stn(n, st) +
+        '<span class="info"><span class="t">' + esc(m ? n.mistake.title : n.title) + '</span>' +
+        '<span class="sjp">' + esc(m ? n.no + " · " + n.title : n.pt) + '</span>' +
+        (!m && n.glyphs ? '<span class="glyphs">' + esc(n.glyphs) + '</span>' : '') +
+        (xfer.length ? '<span class="xfer">Change from ' + xfer.map(mini).join(" ") + '</span>' : '') +
+        '</span>' +
+        (n === nextStop ? '<span class="tag">Próxima<small>Next</small></span>' : '') +
+        (m && !d ? '<span class="alert-ic" aria-label="Not fixed yet">⚠</span>' : '') +
+        '</button></li>';
+    });
+    h += '</ol>';
+
+    app.innerHTML = h;
+    wireCommon();
+    Array.prototype.forEach.call(app.querySelectorAll("[data-node]"), function (el) {
+      el.addEventListener("click", function () { openSheet(el.getAttribute("data-node")); });
+    });
+  }
+
+  // ---------- station sheet ----------
+  function sec(label, text) { return text ? '<h4>' + esc(label) + '</h4><p>' + esc(text) + '</p>' : ""; }
+
+  function openSheet(id) {
+    var n = nodeById[id]; if (!n) return;
+    var m = mistakes();
+    var b = branchOf[id], i = b.nodes.indexOf(n);
+    var prev = b.nodes[i - 1], next = b.nodes[i + 1];
+    var done = isDone(id);
+
+    var h = '<div class="sheet-top"><span class="grab"></span><button class="x" aria-label="Close">×</button></div>';
+    h += '<div class="sign" ' + lineVars(b) + '><div class="sign-top">' + stn(n, state.done[id] ? "done" : "") +
+      '<div class="sign-name"><div class="sign-jp">' + esc(n.pt) + '</div><div class="sign-en">' + esc(n.title) + '</div></div></div>' +
+      (!m && n.glyphs ? '<div class="glyphs">' + esc(n.glyphs) + '</div>' : '') +
+      '<div class="sign-band"></div><div class="sign-nav">' +
+      (prev ? '<button data-go="' + esc(prev.id) + '"><small>← ' + esc(prev.no) + '</small>' + esc(prev.title) + '</button>'
+            : '<span class="term"><small>Início</small>First station</span>') +
+      (next ? '<button class="nx" data-go="' + esc(next.id) + '"><small>' + esc(next.no) + ' →</small>' + esc(next.title) + '</button>'
+            : '<span class="term nx"><small>Fim</small>End of the line</span>') +
+      '</div></div>';
+
+    if (m) {
+      h += '<div class="alert"><b>Atenção</b>Common mistake<h3>' + esc(n.mistake.title) + '</h3></div>' +
+        '<div class="body">' + sec("What goes wrong", n.mistake.why) + sec("How to fix it", n.mistake.fix) +
+        sec("Proof you fixed it", n.mistake.proof) + '</div>';
+    } else {
+      h += '<div class="body">' + '<p class="ref">' + esc(n.ref) + '</p>' +
+        sec("Why it matters", n.why) + sec("Proof you have it", n.proof) + sec("With family and friends", n.use) +
+        (n.br ? '<div class="contrast br"><h4>🇧🇷 Brazil vs 🇵🇹 Portugal</h4><p>' + esc(n.br) + '</p></div>' : '') +
+        (n.es ? '<div class="contrast es"><h4>If you know Spanish</h4><p>' + esc(n.es) + '</p></div>' : '') +
+        reqHtml(n) + '</div>';
+    }
+
+    h += '<button class="act ' + (done ? "undo" : "") + '" id="toggle">' +
+      (done ? "Untick" : (m ? "I've fixed this" : "Mark as passed")) + '</button>';
+    var preset = n.train && (m ? n.train.mistake : n.train.learn);
+    if (preset) h += '<a class="act undo" href="#train/' + esc(preset) + '">Practise this in the trainer</a>';
+
+    sheet.innerHTML = h;
+    sheet.classList.add("open"); overlay.classList.add("open");
+    sheet.scrollTop = 0;
+    sheet.querySelector(".x").onclick = closeSheet;
+    Array.prototype.forEach.call(sheet.querySelectorAll("[data-go]"), function (el) {
+      el.onclick = function () { openSheet(el.getAttribute("data-go")); };
+    });
+    document.getElementById("toggle").onclick = function () {
+      var bag = mistakes() ? state.fixed : state.done;
+      if (bag[id]) delete bag[id]; else bag[id] = true;
+      stampNow((mistakes() ? "fixed:" : "done:") + id);
+      save(state);
+      closeSheet();
+      if (currentBranchId() === b.id) renderBranch(b); else renderHome();
+    };
+  }
+
+  function reqHtml(n) {
+    var req = (n.requires || []).filter(function (rid) { return nodeById[rid]; });
+    if (!req.length) return "";
+    var h = '<h4>Needs first</h4><div class="reqs">';
+    req.forEach(function (rid) {
+      h += '<div class="req">' + mini(rid) + '<span>' + esc(nodeById[rid].title) + '</span>' +
+        (state.done[rid] ? '<span class="ok-t">✓</span>' : '') + '</div>';
+    });
+    h += '</div>';
+    if (!unlocked(n)) h += '<div class="lockmsg">Not reached yet. You can still mark it if you have already covered this.</div>';
+    return h;
+  }
+
+  function closeSheet() { sheet.classList.remove("open"); overlay.classList.remove("open"); }
+  overlay.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+
+  // ---------- boot ----------
+  window.addEventListener("hashchange", route);
+  loadAll().then(function () {
+    route();
+    if (window.Sync) window.Sync.init(manifest.meta.sync, syncHooks);
+  }).catch(function (e) {
+    app.innerHTML = '<p class="err">Could not load the data files (' + esc(e && e.message || e) +
+      '). If you opened index.html directly from disk, serve the folder instead: <code>python3 -m http.server</code>.</p>';
+  });
+})();
+</script>
+</body>
+</html>

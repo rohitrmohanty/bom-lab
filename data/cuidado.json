@@ -1,0 +1,151 @@
+{
+  "nodes": [
+    {
+      "id": "c1-false-es",
+      "title": "Spanish false friends",
+      "pt": "Falsos amigos com o espanhol",
+      "requires": [],
+      "ref": "Cover: esquisito/exquisito, embaraçada/embarazada, oficina, cena, rato, largo, polvo, vaso, mala, pegar, buscar, presunto, salsa, cadeira, apelido, propina, aceite/azeite, manteiga. Practice: the false friends deck, then 10 sentences using the Portuguese meaning.",
+      "why": "If you know Spanish, you will guess a lot of Portuguese correctly, and a few words wrongly. The wrong ones are the dangerous ones.",
+      "proof": "Pass the false friends deck at 90%. Then explain five false friends, with an example sentence each.",
+      "use": "Saying 'estou embaraçada' will not tell your friend you are pregnant. It means embarrassed or tangled.",
+      "br": "Some false friends differ again between Brazil and Portugal, e.g. apelido (BR: nickname, PT: surname) and propina (BR: bribe, PT: tuition fee).",
+      "es": "These are the traps Spanish speakers fall into. Learn the Portuguese meaning as new words, not as 'like Spanish'.",
+      "mistake": {
+        "title": "Trusting a word because it looks Spanish",
+        "why": "Looks-like words can mean something different, and the difference can be funny or rude.",
+        "fix": "Check any Spanish-looking word you plan to use in a dictionary once, and keep a list of your own traps.",
+        "proof": "Find five cases where your Spanish instinct was wrong."
+      },
+      "train": { "learn": "falsos", "mistake": "falsos" }
+    },
+    {
+      "id": "c2-cognates",
+      "title": "Spanish → Portuguese sound rules",
+      "pt": "Regras de correspondência",
+      "requires": ["c1-false-es"],
+      "ref": "Cover: ll → ch (llave → chave), ñ → nh, ie → e (tiempo → tempo), ue → o (puerta → porta), ch → it (noche → noite), j → lh (ojo → olho), -ción → -ção, -dad → -dade, h → f (hijo → filho), -mente. Practice: convert 30 Spanish words into Portuguese by rule.",
+      "why": "Rules turn your Spanish into a free vocabulary of hundreds of words.",
+      "proof": "Convert 20 unseen Spanish words to Portuguese using the rules, and check at least 15 correct.",
+      "use": "You can guess 'noite', 'olho', 'filho', 'chave', 'ação' without learning each one.",
+      "br": "These rules work for Brazil and Portugal. The spelling is the same; the sound differs.",
+      "mistake": {
+        "title": "Overusing the rules",
+        "why": "They fail on exceptions and false friends.",
+        "fix": "Use them to guess, then confirm.",
+        "proof": "Guess 20 words, then check; note your misses."
+      },
+      "train": { "learn": "cognates", "mistake": "cognates" }
+    },
+    {
+      "id": "c3-gender-flips",
+      "title": "Gender flips and -ão plurals",
+      "pt": "O sangue, a ponte, o leite",
+      "requires": ["g2-gender"],
+      "ref": "Cover: nouns whose gender differs from Spanish (o leite, o sangue, o sal, o mel, o sinal, o nariz, a ponte, a árvore, a cor, a viagem, a dor), and -ão plurals. Practice: the gender deck.",
+      "why": "Wrong articles are obvious in speech. A short list of flips fixes most of them.",
+      "proof": "Pass the gender deck at 90% and write a sentence for each flip.",
+      "use": "'O leite está na geladeira.' 'A ponte é bonita.'",
+      "br": "Gender is the same in Brazil and Portugal for these words.",
+      "es": "Many nouns that are feminine in Spanish are masculine in Portuguese and vice versa. Learn each with its article.",
+      "mistake": {
+        "title": "Copying Spanish gender",
+        "why": "'La leche' becomes 'o leite', and 'el puente' becomes 'a ponte'.",
+        "fix": "Learn the dozen flips by heart.",
+        "proof": "Say the 12 flips with their article from memory."
+      },
+      "train": { "learn": "gender", "mistake": "gender" }
+    },
+    {
+      "id": "c4-spanish-habits",
+      "title": "Spanish habits to switch off",
+      "pt": "Hábitos do espanhol",
+      "requires": ["g5-future-progressive", "g3-present"],
+      "ref": "Cover: voy a + inf → vou + inf; me gusta → eu gosto de; hay → tem; muy → muito; pero → mas; también → também; tener hambre → estar com fome; para/por; the personal a. Practice: translate 20 Spanish sentences and note which habit you used.",
+      "why": "Spanish helps but sneaks in. A handful of habits cause most mistakes.",
+      "proof": "Say 20 sentences with no Spanish habits and have a tutor listen for slips.",
+      "use": "Saying 'eu vou a comer' or 'me gosta' is understood but marks you as a Spanish speaker.",
+      "br": "Brazilians understand 'portuñol' but may smile. Using proper forms earns warmth.",
+      "es": "Spanish: muy, mucho; Portuguese: muito. Spanish 'pero' = Portuguese 'mas' (and 'porém'). Spanish 'también' = 'também'.",
+      "mistake": {
+        "title": "Speaking portuñol",
+        "why": "Mixing Spanish and Portuguese words makes you less clear and less accurate.",
+        "fix": "Pick Portuguese for a full sentence, then check any word you are unsure of.",
+        "proof": "Record a 1-minute talk and count Spanish slips."
+      },
+      "train": { "learn": "cognates", "mistake": "cognates" }
+    },
+    {
+      "id": "c5-english-false",
+      "title": "English false friends",
+      "pt": "Falsos amigos com o inglês",
+      "requires": [],
+      "ref": "Cover: parentes, pretender, assistir, atualmente, realizar, puxe/empurre, legenda, livraria, biblioteca, costume, pasta, colégio, resumir, sensível, lamentar, educado, balcão, notícia, policial. Practice: the false friends deck, English section.",
+      "why": "English speakers trust cognates too much. These are the common traps.",
+      "proof": "Say what each of 15 English look-alike words really means in Portuguese.",
+      "use": "'Os meus parentes' = my relatives, not my parents. 'Puxe' on a door means PULL.",
+      "br": "Same in Brazil and Portugal except where noted.",
+      "mistake": {
+        "title": "Pushing a door marked 'puxe'",
+        "why": "Puxe means pull. Empurre means push.",
+        "fix": "Learn the pair together with a mental picture of a door.",
+        "proof": "Say which way each sign means."
+      },
+      "train": { "learn": "falsos", "mistake": "falsos" }
+    },
+    {
+      "id": "c6-br-pt-words",
+      "title": "Brazil vs Portugal: words",
+      "pt": "Palavras do Brasil e de Portugal",
+      "requires": ["c1-false-es"],
+      "ref": "Cover: ônibus/autocarro, trem/comboio, celular/telemóvel, café da manhã/pequeno-almoço, geladeira/frigorífico, sorvete/gelado, suco/sumo, banheiro/casa de banho, calçada/passeio, caminhão/camião, xícara/chávena, ingresso/bilhete, meia/peúgas, resfriado/constipado, sanduíche/sandes, legal/fixe. Practice: the Brazil vs Portugal deck.",
+      "why": "If you learn from mixed sources, you will use words that sound odd to your family. Knowing which is which keeps you natural.",
+      "proof": "Pass the Brazil vs Portugal deck at 90% and say five words in each variety.",
+      "use": "In Brazil say 'ônibus' and 'celular'. In Portugal, 'autocarro' and 'telemóvel'.",
+      "br": "This station is the Brazil vs Portugal one. Every pair is useful.",
+      "mistake": {
+        "title": "Mixing varieties in one sentence",
+        "why": "'Vou pegar o autocarro' sounds strange everywhere.",
+        "fix": "Pick one variety per conversation and stay with it.",
+        "proof": "Say a travel sentence in Brazilian and then in European."
+      },
+      "train": { "learn": "brpt", "mistake": "brpt" }
+    },
+    {
+      "id": "c7-br-pt-grammar",
+      "title": "Brazil vs Portugal: grammar",
+      "pt": "Gramática do Brasil e de Portugal",
+      "requires": ["g5-future-progressive", "g10-pronouns"],
+      "ref": "Cover: você vs tu, estou falando vs estou a falar, 'me disse' vs 'disse-me', tem vs há, 'tenho que' vs 'tenho de', article before possessives, 'a gente' vs 'nós', spelling differences. Practice: translate 10 sentences into both varieties.",
+      "why": "Most learner materials mix the two. Knowing the systematic differences keeps your Portuguese consistent.",
+      "proof": "Translate 10 sentences into Brazilian and into European Portuguese, noting each difference.",
+      "use": "'Estou comendo' (BR) vs 'Estou a comer' (PT). 'Me liga' (BR) vs 'Liga-me' (PT).",
+      "br": "Brazil: você, gerund, proclisis (pronoun before verb). Portugal: tu, a + infinitive, enclisis (pronoun after verb, with hyphen).",
+      "mistake": {
+        "title": "Using Portuguese pronoun placement in Brazil",
+        "why": "'Disse-me' sounds formal or European in Brazil.",
+        "fix": "In Brazil, put the pronoun before the verb in speech.",
+        "proof": "Say five sentences in both patterns."
+      },
+      "train": { "learn": "brpt", "mistake": "brpt" }
+    },
+    {
+      "id": "c8-danger-words",
+      "title": "Words that change meaning (or offend)",
+      "pt": "Cuidado com essas palavras",
+      "requires": ["c6-br-pt-words"],
+      "ref": "Cover: rapariga, bicha, puto, gostoso/a, pegar, constipado, and the safe words to use instead. Practice: read the list and ask a Brazilian friend about each.",
+      "why": "Some words are harmless in one variety and offensive in another. A little care avoids a very awkward moment with family.",
+      "proof": "Explain five words that differ in meaning or tone between Brazil and Portugal, and one you should never say to an elder.",
+      "use": "'A comida está gostosa' is fine. Saying 'você está gostoso/a' to a person is flirtatious.",
+      "br": "'Rapariga' (PT: girl) can be insulting in parts of Brazil. 'Bicha' (PT: queue) is derogatory in Brazil. 'Puto' (PT: kid) is rude in Brazil. 'Pegar' can mean to hook up. Use 'fila' for queue.",
+      "mistake": {
+        "title": "Using a Portugal word that is rude in Brazil",
+        "why": "You may offend someone without knowing.",
+        "fix": "Use neutral words (menina/moça, fila, criança) and ask a friend when unsure.",
+        "proof": "Replace five risky words with safe ones."
+      },
+      "train": { "learn": "brpt", "mistake": "brpt" }
+    }
+  ]
+}

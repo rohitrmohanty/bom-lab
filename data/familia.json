@@ -1,0 +1,223 @@
+{
+  "nodes": [
+    {
+      "id": "f1-hello",
+      "title": "Meeting the family: the first five minutes",
+      "pt": "Muito prazer",
+      "requires": [],
+      "ref": "Cover: Oi, Olá, Tudo bem?, Tudo bom, Muito prazer, Prazer, Como vai?, Com licença, Obrigado/a, De nada, Desculpa, and the greeting kiss or handshake. Practice: rehearse arriving, being introduced and saying goodbye.",
+      "why": "The first minutes set the tone. A warm greeting and a few polite phrases go a very long way with family.",
+      "proof": "Role-play a full arrival with a tutor: greeting, introduction, accepting a drink, thanking, and leaving. Do it once with a friend and once with their grandmother.",
+      "use": "'Oi, tudo bem? Muito prazer, eu sou o Rohit. A casa de vocês é linda!'",
+      "br": "Brazil: a greeting kiss on the cheek is common between women and between men and women, and the number varies by region (often one in São Paulo, two in Rio, sometimes three elsewhere). Follow the other person's lead. Men friends often shake hands or hug. 'Tudo bem?' is the standard hello, and the answer is 'Tudo, e você?'. Portugal: two kisses and 'Como estás?'.",
+      "es": "Muito prazer = mucho gusto. De nada = de nada. Desculpa/Desculpe = perdón/disculpa. 'Obrigado' changes with the speaker: men say obrigado, women say obrigada.",
+      "mistake": {
+        "title": "Saying obrigado/obrigada by the wrong gender",
+        "why": "It agrees with the speaker, not the listener. A man says obrigado, a woman says obrigada.",
+        "fix": "Say it with your own gender, always.",
+        "proof": "Say 'obrigado/obrigada' ten times in different situations."
+      },
+      "train": { "learn": "fam", "mistake": "fam" }
+    },
+    {
+      "id": "f2-names",
+      "title": "Names, titles and nicknames",
+      "pt": "Seu João, Dona Maria, tio",
+      "requires": ["f1-hello"],
+      "ref": "Cover: tio/tia for older friends of the family, seu and dona + first name, senhor/senhora, diminutives (-inho/-inha), common nicknames (Zé, Chico, Beto, Duda, Bia), and affectionate words (querido, amor, meu bem, meu filho).",
+      "why": "How you address someone shows respect. Calling your friend's father 'você' with a first name may be fine, but 'Seu Carlos' is warmer in many families.",
+      "proof": "Explain when to use tio/tia, seu/dona, senhor/senhora and first name only, with two examples each.",
+      "use": "'Dona Cida, o almoço estava delicioso!' 'Seu Paulo, posso ajudar?'",
+      "br": "Brazil: first names plus -inho/-inha are warm and common (Paulinho, Aninha). 'Apelido' means nickname in Brazil. Surname is 'sobrenome'. In Portugal 'apelido' means surname, so the same word means two different things.",
+      "mistake": {
+        "title": "Using just a first name with an older relative",
+        "why": "It can sound too casual or cold for an older relative.",
+        "fix": "Use 'o senhor / a senhora' once, or 'seu / dona + first name', and follow how others address them.",
+        "proof": "Greet five imaginary relatives, choosing the right form."
+      },
+      "train": { "learn": "fam", "mistake": "fam" }
+    },
+    {
+      "id": "f3-family-words",
+      "title": "Family words",
+      "pt": "A família",
+      "requires": ["f1-hello"],
+      "ref": "Cover: pai, mãe, filho/a, irmão/ã, avô/avó, neto/a, tio/tia, primo/a, sobrinho/a, marido, esposa, namorado/a, noivo/a, sogro/a, genro, nora, cunhado/a, padrinho/madrinha, caçula, enteado/a, padrasto, madrasta. Practice: draw a family tree and label it aloud.",
+      "why": "Family conversation is built on these words. Brazilian families also have words like caçula (youngest child) and compadre that learners rarely meet.",
+      "proof": "Draw your own family tree and a friend's, and explain each relation aloud in full sentences ('A Ana é a minha cunhada.').",
+      "use": "'Essa é a minha sogra. Aquele é o meu cunhado. Ele é o caçula da família.'",
+      "br": "Brazil: vovó and vovô are the usual affectionate words for grandma and grandpa, and 'titia', 'tio' show affection. 'Parentes' means relatives, NOT parents (pais). Portugal: also avó/avô, but 'pais' and 'parentes' are the same trap.",
+      "es": "Mostly the same words. A big difference: 'padres' (parents) is not Portuguese: use 'pais'. 'Parientes' is 'parentes'.",
+      "mistake": {
+        "title": "Calling parents 'parentes'",
+        "why": "Parentes means relatives in general. Parents are 'pais'.",
+        "fix": "Say 'meus pais' for parents and 'meus parentes' for relatives.",
+        "proof": "Say three sentences using pais and three using parentes."
+      },
+      "train": { "learn": "fam", "mistake": "fam" }
+    },
+    {
+      "id": "f4-table",
+      "title": "At their table: eating, refusing, praising",
+      "pt": "Aceita mais um pouco?",
+      "requires": ["f1-hello", "g3-present"],
+      "ref": "Cover: Aceita?, Quer mais?, Já estou satisfeito/a, Está uma delícia, Pode servir, Posso ajudar?, Sou alérgico a..., Não como carne, provar, repetir, cafezinho, sobremesa. Practice: role-play a lunch from arriving to coffee.",
+      "why": "Food is love in many Brazilian homes. You will be offered more than once. Knowing how to say yes, no thanks or 'this is delicious' keeps everyone happy.",
+      "proof": "With a tutor, role-play being offered three dishes: accept one, politely refuse one, and ask about the third. Compliment the cook.",
+      "use": "'Está uma delícia! Quem fez?' 'Só um pouquinho, obrigado.' 'Já estou satisfeito, mas estava ótimo.'",
+      "br": "Brazil: hosts often offer more than once, so a polite no may need repeating: say 'Obrigado, já estou satisfeito' with a smile. Typical dishes: arroz, feijão, farofa, pão de queijo, brigadeiro. Portugal: 'pequeno-almoço' is breakfast, in Brazil it is 'café da manhã'.",
+      "es": "Spanish 'comida' = Portuguese 'comida' (food), but Spanish 'cena' (dinner) is 'jantar' in Portuguese. 'Cena' means scene.",
+      "mistake": {
+        "title": "Saying 'estou cheio' to refuse food",
+        "why": "It can sound blunt or be misread. 'Estou satisfeito/a' or 'Estava ótimo, mas já comi bastante' is warmer.",
+        "fix": "Use 'estou satisfeito/a' with a smile and a compliment.",
+        "proof": "Refuse a second plate three different polite ways."
+      },
+      "train": { "learn": "fam", "mistake": "fam" }
+    },
+    {
+      "id": "f5-your-day",
+      "title": "Your day, your work, your home",
+      "pt": "Eu moro, eu trabalho",
+      "requires": ["f3-family-words", "g7-daily-life"],
+      "ref": "Cover: morar, trabalhar, estudar, viajar, jobs, where you live, your commute, your plans, and weather small talk. Practice: record a 90-second 'about me' and replay it.",
+      "why": "Family will ask what you do and where you live. A clear, simple answer keeps conversation flowing.",
+      "proof": "Give a 90-second description of your work, your home and a typical day, with no English words.",
+      "use": "'Eu moro na Irlanda. Trabalho com tecnologia. A gente tem inverno frio, mas eu gosto.'",
+      "br": "Brazil: you will often be asked 'Você mora onde?' or 'Faz o quê?'. 'Faz o quê?' = what do you do (job). Portugal: 'O que faz?'.",
+      "mistake": {
+        "title": "Translating 'I work in' with 'em'",
+        "why": "'Eu trabalho em tecnologia' is fine; 'eu trabalho na tecnologia' sounds odd.",
+        "fix": "Use 'trabalho com' + field, 'trabalho em' + place.",
+        "proof": "Say five job sentences using com and em correctly."
+      },
+      "train": { "learn": "verbs", "mistake": "verbs" }
+    },
+    {
+      "id": "f6-plans",
+      "title": "Making plans (and the plan that isn't)",
+      "pt": "Vamos marcar!",
+      "requires": ["g5-future-progressive", "f1-hello"],
+      "ref": "Cover: Vamos marcar, a gente se fala, passa lá em casa, combinado, fechado, beleza, que horas, onde, quem vai, posso levar algo? Practice: turn a vague invitation into a concrete plan.",
+      "why": "'Vamos marcar alguma coisa' is often polite, not a plan. You need to know how to make an invitation real and how to read one.",
+      "proof": "Turn 'Vamos sair um dia' into a plan with a day, time and place, in three exchanges with your tutor.",
+      "use": "'Vamos marcar? Que tal sábado às 7?' 'Combinado! Posso levar alguma coisa?'",
+      "br": "Brazil: social events usually start later than the stated time, but work is punctual. Ask 'Posso levar algo?' and expect 'Só você mesmo!'.",
+      "mistake": {
+        "title": "Taking 'a gente se fala' as a plan",
+        "why": "It is a friendly goodbye, not an invitation.",
+        "fix": "If you want to meet, suggest a day: 'Que tal sábado?'",
+        "proof": "Turn four vague goodbyes into concrete plans."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "f7-whatsapp",
+      "title": "WhatsApp, voice notes and group chats",
+      "pt": "Zap, áudio, grupo",
+      "requires": ["f6-plans"],
+      "ref": "Cover: vc, tb, pq, hj, blz, vlw, obg, kkk, rs, bjs, saudades, bom dia, 'chegou bem?', voice-note etiquette, group chat manners. Practice: read 20 real messages and answer 5.",
+      "why": "Family communicates through WhatsApp. You will get long voice notes and fast typing.",
+      "proof": "Read a 15-message chat and answer five messages in correct Brazilian text style.",
+      "use": "'Chegou bem?' 'Cheguei! Obrigado por tudo, vlw!' 'Saudades de vocês ♥'",
+      "br": "Brazil: kkk or rsrs means laughter (kkk is like 'haha'). 'Zap' is slang for WhatsApp. Groups often start with 'Bom dia, grupo!'. Portugal: 'hahaha' or 'ahah' is more usual than kkk.",
+      "mistake": {
+        "title": "Taking 'kkk' as a keyboard error",
+        "why": "It is laughter, k being the sound of a laugh.",
+        "fix": "Learn the five most common abbreviations first.",
+        "proof": "Decode 10 abbreviations from a real chat."
+      },
+      "train": { "learn": "zap", "mistake": "zap" }
+    },
+    {
+      "id": "f8-parties",
+      "title": "Birthdays, churrasco, Christmas",
+      "pt": "Parabéns!",
+      "requires": ["f4-table", "f6-plans"],
+      "ref": "Cover: parabéns, feliz aniversário, saúde, feliz Natal, feliz Ano Novo, Réveillon, festa junina, churrasco, 'cada um leva uma bebida', brindar, 'aproveita'. Practice: give a toast and a birthday wish.",
+      "why": "Celebrations are where you meet the whole family. A short, warm toast is easy and valued.",
+      "proof": "Give a 30-second toast for a family birthday, with a joke or a compliment.",
+      "use": "'Saúde! Que esse ano seja cheio de alegria!' 'Parabéns, muita saúde e felicidades!'",
+      "br": "Brazil: at New Year (Réveillon) many people wear white. Birthdays have a 'Parabéns pra você' song. At churrasco, people often bring a drink or side. Portugal: 'Boas Festas' and 'Feliz Natal' also used.",
+      "mistake": {
+        "title": "Toasting with 'saudade' instead of 'saúde'",
+        "why": "Saúde = health (the toast). Saudade = longing.",
+        "fix": "Say 'Saúde!' when you raise your glass.",
+        "proof": "Say three toasts and three goodbyes with saudade."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "f9-opinions",
+      "title": "Opinions, feelings and football",
+      "pt": "Eu acho que...",
+      "requires": ["f5-your-day", "g11-compare-modals"],
+      "ref": "Cover: eu acho que, concordo, não concordo, tem razão, que legal, que pena, nossa, sério?, torcer, time, jogo, 'prefiro não falar disso'. Practice: give opinions on food, music, football and travel.",
+      "why": "Conversation is more than facts. Opinions, reactions and humour build relationships.",
+      "proof": "Hold a 3-minute exchange where you give three opinions, agree twice, disagree politely once and ask about their favourite team.",
+      "use": "'Pra que time você torce?' 'Acho que sim, mas eu prefiro o outro.' 'Nossa, que legal!'",
+      "br": "Brazil: 'torcer' means to support a team. 'Nossa!' is 'wow'. Politics and religion can be sensitive, so 'prefiro não entrar nesse assunto' is a safe phrase.",
+      "mistake": {
+        "title": "Using 'apoiar' for supporting a football team",
+        "why": "It sounds literal. Brazilians say 'torcer para/por'.",
+        "fix": "Say 'eu torço pelo [time]'.",
+        "proof": "Say five 'eu torço' sentences."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "f10-care",
+      "title": "Health, worries and kind words",
+      "pt": "Melhoras!",
+      "requires": ["f5-your-day"],
+      "ref": "Cover: estou com dor de cabeça, estou resfriado, melhoras, se cuida, descansa, sinto muito, meus sentimentos, graças a Deus, se Deus quiser, Deus te abençoe. Practice: comfort someone who is ill or sad.",
+      "why": "Families look after each other. Being able to ask how someone is and comfort them matters more than perfect grammar.",
+      "proof": "Role-play: a relative is ill. Ask how they feel, offer help, wish them better, and say goodbye warmly.",
+      "use": "'Você está melhor? Precisa de alguma coisa?' 'Melhoras!' 'Meus sentimentos.'",
+      "br": "Brazil: religious phrases (graças a Deus, se Deus quiser, Deus abençoe) are part of everyday speech and not necessarily deep religiosity. 'Resfriado' = having a cold. In Portugal 'constipado' means having a cold, but in Brazil it means constipated.",
+      "mistake": {
+        "title": "Saying 'estou constipado' in Brazil",
+        "why": "In Brazil it means constipated. In Portugal it means having a cold.",
+        "fix": "In Brazil say 'estou resfriado' or 'estou gripado'.",
+        "proof": "Say the sentence both ways and explain the difference."
+      },
+      "train": { "learn": "brpt", "mistake": "brpt" }
+    },
+    {
+      "id": "f11-stories",
+      "title": "Telling a story",
+      "pt": "Aí eu falei...",
+      "requires": ["g9-used-to", "f5-your-day"],
+      "ref": "Cover: primeiro, depois, aí, então, daí, de repente, por isso, porque, mas, 'sabe o que aconteceu?', 'você não vai acreditar'. Practice: tell the same short story three times, getting smoother each time.",
+      "why": "Storytelling is the heart of family gatherings. Connectors like aí and daí make your story flow.",
+      "proof": "Tell a 2-minute true story using perfeito and imperfeito and at least five connectors.",
+      "use": "'Sabe o que aconteceu? Eu estava indo pro aeroporto, aí o táxi quebrou...'",
+      "br": "Brazil: 'aí' and 'daí' are very common spoken connectors (then, so). Portugal: 'depois' and 'então'.",
+      "mistake": {
+        "title": "Starting every sentence with 'e'",
+        "why": "It makes a story sound like a list. Use different connectors.",
+        "fix": "Replace e with aí, depois, então, de repente.",
+        "proof": "Tell the story again with at least six different connectors."
+      },
+      "train": { "learn": "fala", "mistake": "fala" }
+    },
+    {
+      "id": "f12-capstone",
+      "title": "Your first 15-minute conversation",
+      "pt": "Um papo de 15 minutos",
+      "requires": ["f8-parties", "f9-opinions", "f10-care", "f11-stories", "g12-wishes-polite", "o4-questions"],
+      "ref": "Cover: everything. Practice: a 15-minute call or in-person chat with a Brazilian friend or tutor, in Portuguese only, with one hour of preparation.",
+      "why": "This is the finish line. It proves you can hold a real conversation without English.",
+      "proof": "A tutor or friend agrees you kept a 15-minute conversation going, understood most of it, and could repair when lost ('Pode repetir?', 'Mais devagar, por favor').",
+      "use": "The next time you are with family, speak Portuguese for a whole meal.",
+      "br": "Brazilians are patient and usually delighted when a foreigner tries. Expect compliments and corrections, and do not be shy.",
+      "mistake": {
+        "title": "Switching to English when stuck",
+        "why": "It stops the learning at the moment it matters.",
+        "fix": "Use repair phrases: 'Como se diz...?', 'Pode repetir?', 'Mais devagar, por favor.'",
+        "proof": "Do a 10-minute chat using at least three repair phrases and no English."
+      },
+      "train": { "learn": "placement", "mistake": "placement" }
+    }
+  ]
+}
