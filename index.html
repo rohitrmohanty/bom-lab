@@ -211,6 +211,13 @@
   .body { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin-top: 12px; }
   .body h4 { margin: 14px 0 3px; font: 700 12px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
   .body p { margin: 0; font-size: 15px; }
+  .startroute ol { list-style: none; margin: 0; padding: 0; }
+  .startroute li button { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0; font: inherit; color: var(--text); cursor: pointer; }
+  .startroute li:first-child button { border-top: 0; }
+  .startroute .rno { flex: none; min-width: 40px; text-align: center; font: 800 13px/26px var(--sans); border: 3px solid var(--c); border-radius: 8px; color: var(--text); }
+  .startroute li.done .rno { background: var(--c); color: var(--ci); }
+  .startroute li.done b { text-decoration: line-through; color: var(--muted); }
+  .startroute small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; }
   .contrast { border-left: 4px solid var(--accent); background: var(--panel-2); border-radius: 0 10px 10px 0; padding: 2px 12px 8px; margin: 14px 0 0; }
   .contrast.es { border-left-color: #c60b1e; }
   .contrast h4 { margin-top: 10px !important; }
@@ -621,6 +628,19 @@
       (dl == null ? '' : '<b>' + Math.max(dl, 0) + ' days</b>') + '</div>' +
       '<p class="count">' + esc(paceText()) + '</p></div>';
 
+    var rt = meta.route;
+    if (rt && !m) {
+      var rsteps = rt.steps.filter(function (x) { return nodeById[x[0]]; });
+      var rdone = rsteps.filter(function (x) { return state.done[x[0]]; }).length;
+      h += '<div class="card startroute"><h2>' + esc(rt.title) + '</h2><p class="small" style="margin:0 0 10px">' + esc(rt.who) + '</p><ol>';
+      rsteps.forEach(function (x) {
+        var n = nodeById[x[0]], b = branchOf[x[0]], d = !!state.done[x[0]];
+        h += '<li class="' + (d ? "done" : "") + '"><button data-node="' + esc(n.id) + '" ' + lineVars(b) + '>' +
+          '<span class="rno">' + (d ? "✓" : esc(n.no)) + '</span><span><b>' + esc(n.title) + '</b><small>' + esc(x[1]) + '</small></span></button></li>';
+      });
+      h += '</ol><p class="count">' + rdone + ' of ' + rsteps.length + ' done. ' + esc(rt.checkpoint) + '</p></div>';
+    }
+
     h += '<div class="card"><h2>' + (m ? "Alerts cleared" : "Stations passed") + '</h2>' +
       '<div class="bar"><i style="width:' + pct(done, total) + '%"></i></div>' +
       '<div class="count">' + done + ' of ' + total + (m ? " mistakes fixed" : " stations") + '</div></div>';
@@ -656,6 +676,9 @@
     app.innerHTML = h;
     wireCommon();
     renderSync();
+    Array.prototype.forEach.call(app.querySelectorAll(".startroute [data-node]"), function (el) {
+      el.addEventListener("click", function () { openSheet(el.getAttribute("data-node")); });
+    });
 
     var td = document.getElementById("tripdate");
     td.addEventListener("change", function () { state.trip = td.value; stampNow("trip"); save(state); renderHome(); });

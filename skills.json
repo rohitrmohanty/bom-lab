@@ -5,7 +5,46 @@
     "kicker": "BRAZILIAN PORTUGUESE · A2",
     "subtitle": "A skill tree for talking with Brazilian friends and family: do the station, prove it aloud, use it with them.",
     "goal": "Hold a 15-minute conversation with a patient Brazilian relative: introduce yourself, talk about family, work and your day, tell what happened and what you plan, follow slow speech and voice notes, and write WhatsApp messages. That is CEFR A2, the same distance Genki I takes you in Japanese, but with no new script to learn.",
-    "note": "No textbook: the syllabus is built for this goal. Brazilian Portuguese is the target; every station notes where Portugal differs and where Spanish will trip you up."
+    "note": "No textbook: the syllabus is built for this goal. Brazilian Portuguese is the target; every station notes where Portugal differs and where Spanish will trip you up.",
+    "route": {
+      "title": "Start here · Comece aqui",
+      "who": "For a little Spanish and a little Portuguese (around A1). The order follows a placement check: Spanish false friends, Spanish sentence habits and building sentences are the gaps; sounds and listening are ahead.",
+      "steps": [
+        [
+          "c1-false-es",
+          "Spanish look-alikes caused most misses. Do the False friends deck daily."
+        ],
+        [
+          "g1-ser-estar",
+          "Ser, estar and introducing yourself."
+        ],
+        [
+          "f1-hello",
+          "Say your three-sentence introduction aloud with no notes."
+        ],
+        [
+          "c4-spanish-habits",
+          "Switch off vivir a, fue and buscar for look for."
+        ],
+        [
+          "g2-gender",
+          "Articles and contractions: no, na, ao, à."
+        ],
+        [
+          "g3-present",
+          "Morar, trabalhar, gostar de: talk about your life."
+        ],
+        [
+          "g4-irregulars",
+          "Ir, ter, fazer, poder and the rest."
+        ],
+        [
+          "g8-past",
+          "Eu fui, ele foi: tell what happened."
+        ]
+      ],
+      "checkpoint": "A1 checkpoint: say 'Meu irmão mora em Dublin. Ontem ele foi à praia.' and introduce yourself without notes, then retake the placement test. After that, follow the lines in order."
+    }
   },
   "branches": [
     {

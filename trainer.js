@@ -1,11 +1,12 @@
-// Bom Lab trainer: multiple-choice drills with spaced repetition and a placement test.
+// Bom Lab trainer: multiple-choice and typed drills with spaced repetition and a placement test.
 // Decks come from cards.js (window.PT_DECKS, window.PT_VERBS). Progress lives in state.cards.
 (function () {
   "use strict";
 
   var GAPS = [0, 1, 3, 7, 16, 35, 75, 150];   // days until the next review, by box
   var MAX_REVIEWS = 25, MAX_NEW = 10, ROUND = 12;
-  var NEW_ORDER = ["sons", "fam", "fala", "falsos", "gender", "verbs", "cognates", "zap", "brpt"];
+  // New cards are dealt round-robin from these decks, in this order, so each day mixes them.
+  var NEW_ORDER = ["falsos", "frases", "cognates", "verbs", "fam", "gender", "sons", "fala", "zap", "brpt"];
   var PERSONS = ["eu", "você / ele / ela", "nós", "vocês / eles"];
 
   // ---------- cards ----------
@@ -17,7 +18,10 @@
     decks = (window.PT_DECKS || []).slice();
     decks.forEach(function (d) {
       byDeck[d.id] = [];
-      d.cards.forEach(function (c) { add({ deck: d.id, q: c[0], a: c[1], wrong: c[2] || [], note: c[3] || "" }); });
+      d.cards.forEach(function (c) {
+        add(d.typed ? { deck: d.id, typed: true, q: c[0], a: c[1], accept: [c[1]].concat(c[2] || []), wrong: [], note: c[3] || "" }
+                    : { deck: d.id, q: c[0], a: c[1], wrong: c[2] || [], note: c[3] || "" });
+      });
     });
     // Verb deck, generated from the table: every verb, tense and person.
     var V = window.PT_VERBS || {}, vd = { id: "verbs", title: "Verbs", pt: "Verbos", blurb: "15 key verbs, present and past (pretérito perfeito)" };
@@ -50,6 +54,20 @@
     return shuffle([c.a].concat(w));
   }
 
+  // ---------- typed answers ----------
+  // Case, punctuation, extra spaces and a leading "eu" don't matter. Missing accents still count, with a warning.
+  function norm(t) {
+    return String(t).toLowerCase().replace(/[.,!?¿¡;:"'“”()…]/g, " ").replace(/\s+/g, " ").trim().replace(/^eu /, "");
+  }
+  function bare(t) { return norm(t).normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function check(c, typed) {
+    var t = norm(typed), b = bare(typed);
+    if (!t) return { ok: false };
+    for (var i = 0; i < c.accept.length; i++) if (norm(c.accept[i]) === t) return { ok: true, exact: true };
+    for (i = 0; i < c.accept.length; i++) if (bare(c.accept[i]) === b) return { ok: true, exact: false, match: c.accept[i] };
+    return { ok: false };
+  }
+
   // ---------- scheduling ----------
   function today(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
   function pad(n) { return n < 10 ? "0" + n : String(n); }
@@ -79,10 +97,11 @@
     due.sort(function (a, b) { return rec(st, a.id).due < rec(st, b.id).due ? -1 : 1; });
     due = due.slice(0, MAX_REVIEWS);
     var room = Math.max(0, MAX_NEW - newToday(st)), fresh = [];
-    NEW_ORDER.forEach(function (d) {
-      (byDeck[d] || []).forEach(function (c) { if (fresh.length < room && !rec(st, c.id)) fresh.push(c); });
-    });
-    // Interleave decks among the new cards so a session isn't one deck only.
+    var queues = NEW_ORDER.map(function (d) { return (byDeck[d] || []).filter(function (c) { return !rec(st, c.id); }); });
+    for (var k = 0; fresh.length < room && queues.some(function (q) { return q.length; }); k++) {
+      var q = queues[k % queues.length];
+      if (q.length) fresh.push(q.shift());
+    }
     return { due: due, fresh: fresh };
   }
 
@@ -119,7 +138,7 @@
     return shuffle(out);
   }
 
-  var PLACEMENT = [["falsos", 5], ["sons", 4], ["verbs", 4], ["gender", 3], ["fala", 4], ["brpt", 2], ["cognates", 2]];
+  var PLACEMENT = [["falsos", 4], ["frases", 3], ["sons", 3], ["verbs", 4], ["gender", 3], ["fala", 3], ["brpt", 2], ["cognates", 2]];
   var AREA = {
     sons: { name: "Sounds", start: ["s1-vowels", "s5-chi-ji", "s7-rhythm"] },
     verbs: { name: "Verbs and grammar", start: ["g1-ser-estar", "g4-irregulars", "g8-past"] },
@@ -127,7 +146,8 @@
     falsos: { name: "False friends", start: ["c1-false-es", "c1-false-es", "c5-english-false"] },
     fala: { name: "Casual speech", start: ["o1-slow", "o2-reductions", "o4-questions"] },
     brpt: { name: "Brazil vs Portugal", start: ["c6-br-pt-words", "c6-br-pt-words", "c7-br-pt-grammar"] },
-    cognates: { name: "Spanish → Portuguese", start: ["c2-cognates", "c4-spanish-habits", "c4-spanish-habits"] }
+    cognates: { name: "Spanish → Portuguese", start: ["c4-spanish-habits", "c2-cognates", "c2-cognates"] },
+    frases: { name: "Building sentences", start: ["f1-hello", "g3-present", "g8-past"] }
   };
   function placementList() {
     var out = [];
@@ -189,7 +209,9 @@
       ".tr-list li span{color:var(--muted)}.tr-chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}" +
       ".tr-areas td{padding:6px 8px 6px 0;font-size:14px;vertical-align:top}.tr-areas td:last-child{color:var(--muted)}" +
       ".tr-btn{display:inline-block;border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:var(--accent);color:var(--on-accent);text-decoration:none}" +
-      ".tr-btn.ghost{background:var(--panel-2);color:var(--text)}";
+      ".tr-btn.ghost{background:var(--panel-2);color:var(--text)}" +
+      ".tr-in{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}" +
+      ".tr-in.ok{border-color:var(--good)}.tr-in.no{border-color:var(--bad)}";
     document.head.appendChild(st);
   }
 
@@ -224,7 +246,7 @@
         Math.round(100 * sm.place.score / sm.place.total) + '%).</p>' + areasTable(sm.place.areas) +
         '<a class="tr-btn ghost" href="#train/placement">Retake the test</a>';
     } else {
-      h += '<p style="margin:0 0 12px">A little Spanish and a little Portuguese? 24 questions, about 5 minutes: false friends, sounds, verbs, gender, casual speech and Brazil vs Portugal. You get a starting station for each area.</p>' +
+      h += '<p style="margin:0 0 12px">A little Spanish and a little Portuguese? 24 questions, about 6 minutes: false friends, three sentences you type, sounds, verbs, gender, casual speech and Brazil vs Portugal. You get a starting station for each area.</p>' +
         '<a class="tr-btn" href="#train/placement">Take the placement test</a>';
     }
     h += '</div>';
@@ -281,6 +303,7 @@
 
   function question() {
     if (!S || S.i >= S.queue.length) return finish();
+    if (S.queue[S.i].typed) return typedQuestion();
     var c = S.queue[S.i], opts = options(c), st = ctx.state;
     var d = deckOf(c.deck);
     var label = S.kind === "placement" ? "Placement test" : S.kind === "today" ? "Today" : S.kind === "weak" ? "Weak cards" : d.title;
@@ -314,6 +337,53 @@
       if (!S || !app.querySelector(".tr-opts")) { document.onkeydown = null; return; }
       if (/^[1-4]$/.test(e.key) && !answered) { var k = +e.key - 1; if (k < opts.length) pick(k); }
       else if ((e.key === "Enter" || e.key === " ") && answered) { e.preventDefault(); next(); }
+    };
+  }
+
+  function header(c) {
+    var st = ctx.state, d = deckOf(c.deck);
+    var label = S.kind === "placement" ? "Placement test" : S.kind === "today" ? "Today" : S.kind === "weak" ? "Weak cards" : d.title;
+    return '<div class="tr-top"><a class="back" href="#train" data-home style="margin:0">← Trainer</a><span>' + esc(label) + ' · ' + (S.i + 1) + ' / ' + S.queue.length + '</span></div>' +
+      '<div class="bar" style="margin-bottom:14px"><i style="width:' + Math.round(100 * S.i / S.queue.length) + '%"></i></div>' +
+      '<div class="small">' + esc(d.title) + (rec(st, c.id) ? "" : " · new") + '</div>';
+  }
+
+  // Typed card: write the Portuguese. Grading waits for Next, so "I was right" can overrule the checker.
+  function typedQuestion() {
+    var c = S.queue[S.i], st = ctx.state;
+    app.innerHTML = header(c) + '<div class="small" style="margin-top:6px">Write it in Portuguese</div><div class="tr-q">' + md(c.q) + '</div>' +
+      '<input id="tr-in" class="tr-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="pt-BR" placeholder="Em português…">' +
+      '<div class="tr-row" style="margin-top:12px"><button class="tr-btn" id="tr-check">Check</button><button class="tr-btn ghost" id="tr-skip">Não sei</button></div>' +
+      '<div id="tr-fb"></div>';
+    wireHome();
+    var inp = document.getElementById("tr-in"), t0 = Date.now(), res = null, typed = "";
+    inp.focus();
+    function show(r) {
+      res = r; inp.disabled = true;
+      inp.classList.add(r.ok ? "ok" : "no");
+      document.getElementById("tr-check").parentNode.style.display = "none";
+      var head = !r.ok ? (typed ? "Not quite." : "Here it is.") : r.exact ? "Certo!" : "Certo, but watch the accents.";
+      var shown = r.ok && !r.exact ? r.match : c.a;
+      var others = c.accept.filter(function (x) { return x !== shown; }).slice(0, 3);
+      document.getElementById("tr-fb").innerHTML = '<div class="tr-fb ' + (r.ok ? "ok" : "no") + '"><strong>' + esc(head) + '</strong>' +
+        '<div style="font-size:17px;margin:2px 0 4px"><b>' + esc(shown) + '</b></div>' +
+        (others.length ? '<div class="small">Also right: ' + esc(others.join(" · ")) + '</div>' : '') +
+        (c.note ? '<div style="margin-top:4px">' + esc(c.note) + '</div>' : '') + '</div>' +
+        '<div class="tr-row" style="margin-top:12px"><button class="tr-btn" id="tr-next">Next</button>' +
+        (!r.ok && typed ? '<button class="tr-btn ghost" id="tr-mine">I was right</button>' : '') + '</div>';
+      if (st.speak) speak(c.a);
+      document.getElementById("tr-next").onclick = function () { go(res.ok); };
+      var mine = document.getElementById("tr-mine");
+      if (mine) mine.onclick = function () { go(true); };
+      document.getElementById("tr-next").focus();
+    }
+    function go(ok) { record(c, ok, typed, Date.now() - t0); S.i++; question(); }
+    document.getElementById("tr-check").onclick = function () { typed = inp.value; show(check(c, typed)); };
+    document.getElementById("tr-skip").onclick = function () { typed = ""; show({ ok: false }); };
+    inp.onkeydown = function (e) { if (e.key === "Enter" && !res) { e.preventDefault(); typed = inp.value; show(check(c, typed)); } };
+    document.onkeydown = function (e) {
+      if (!S || !document.getElementById("tr-in")) { document.onkeydown = null; return; }
+      if (e.key === "Enter" && res && e.target !== inp) { e.preventDefault(); go(res.ok); }
     };
   }
 

@@ -60,7 +60,13 @@
     ["Spanish **hay** (there is) → Brazilian speech?", "tem", ["hai", "é", "está"], "Formal: há."],
     ["Spanish **me gusta el café** → Portuguese?", "Eu gosto de café", ["Me gosta o café", "Me gusta o café", "Gosto o café"], "Gostar always takes de."],
     ["Spanish **voy a comer** → Portuguese?", "Vou comer", ["Vou a comer", "Voy comer", "Vou de comer"], "No a between ir and the verb."],
-    ["Spanish **tengo hambre** → Brazilian Portuguese?", "Estou com fome", ["Tenho hambre", "Sou com fome", "Estou fome"], "Also: estou com sede, frio, calor, sono."]
+    ["Spanish **tengo hambre** → Brazilian Portuguese?", "Estou com fome", ["Tenho hambre", "Sou com fome", "Estou fome"], "Also: estou com sede, frio, calor, sono."],
+    ["Spanish **vivo en Dublín** → Brazilian Portuguese?", "Moro em Dublin", ["Sou vivo a Dublin", "Vivo a Dublin", "Estou em Dublin"], "Morar em + place. 'Estou vivo' means I'm alive."],
+    ["Spanish **él fue a la playa** → Portuguese?", "Ele foi à praia", ["Ele fui à praia", "Ele fue a praia", "Ele foi a la praia"], "fue → foi. Eu fui, ele foi."],
+    ["Spanish **yo fui al mercado** → Portuguese?", "Eu fui ao mercado", ["Eu foi ao mercado", "Eu fui al mercado", "Eu fue ao mercado"], "a + o = ao. Eu fui, ele foi."],
+    ["Spanish **buscar** (to look for) → Portuguese?", "procurar", ["buscar", "pegar", "achar"], "Portuguese buscar = to pick up or fetch. Achar = to find, or to think."],
+    ["Spanish **en la casa** → Portuguese?", "na casa", ["em a casa", "en a casa", "à casa"], "em + a = na. em + o = no."],
+    ["Spanish **mis padres** → Portuguese?", "meus pais", ["meus padres", "meus parentes", "meus pares"], "Parentes = relatives. Padres = priests."]
   ]});
 
   D.push({ id: "brpt", title: "Brazil vs Portugal", pt: "Brasil × Portugal", blurb: "Which word or form is Brazilian?", cards: [
@@ -226,6 +232,38 @@
     ["It's their birthday. You say…", "Parabéns!", ["Felicidade!", "Saúde!", "Boa viagem!"], "Feliz aniversário also works."],
     ["You arrive at their home and they say 'Fica à vontade'. You reply…", "Obrigado!", ["Não, obrigado.", "Com licença.", "Imagina!"], "It means make yourself at home."],
     ["Your partner's brother's wife is your…", "concunhada", ["cunhada", "nora", "sogra"], "In casual speech people often just say cunhada."]
+  ]});
+
+
+  // Typed deck: you write the Portuguese. [English, main answer, [other accepted answers], note]
+  D.push({ id: "frases", typed: true, title: "Say it yourself", pt: "Frases", blurb: "English → type the Portuguese. Builds sentences, not just recognition", cards: [
+    ["My name is Rohit.", "Meu nome é Rohit.", ["O meu nome é Rohit", "Eu me chamo Rohit", "Me chamo Rohit", "Eu sou o Rohit", "Sou o Rohit", "Sou Rohit", "Eu sou Rohit"], "Eu me chamo is also very common."],
+    ["I live in Dublin.", "Moro em Dublin.", ["Vivo em Dublin"], "Morar em + place. Not 'sou' or 'vivo a'."],
+    ["Nice to meet you.", "Muito prazer.", ["Prazer", "Prazer em conhecer", "Prazer em te conhecer", "Prazer em conhecer você", "Muito prazer em conhecer você"], "Often just 'Prazer!'."],
+    ["Where are you from?", "De onde você é?", ["Você é de onde", "De onde é você"], "Answer: Sou de…"],
+    ["I work with computers.", "Trabalho com computadores.", ["Trabalho com computador", "Trabalho com informática", "Trabalho com tecnologia"], "Trabalho com + field."],
+    ["My brother lives in Dublin.", "Meu irmão mora em Dublin.", ["O meu irmão mora em Dublin", "Meu irmão vive em Dublin", "O meu irmão vive em Dublin"], "He lives: ele mora."],
+    ["Yesterday he went to the beach.", "Ontem ele foi à praia.", ["Ele foi à praia ontem", "Ontem ele foi para a praia", "Ontem ele foi pra praia", "Ele foi pra praia ontem", "Ele foi para a praia ontem", "Ontem ele foi na praia", "Ele foi na praia ontem"], "Ele foi (he went), eu fui (I went). a + a = à. 'Foi na praia' is common in speech."],
+    ["Yesterday I went to the market.", "Ontem eu fui ao mercado.", ["Ontem fui ao mercado", "Fui ao mercado ontem", "Eu fui ao mercado ontem", "Ontem eu fui no mercado", "Ontem fui no mercado", "Ontem eu fui pro mercado", "Ontem fui pro mercado", "Ontem eu fui para o mercado", "Ontem fui para o mercado"], "Eu fui, not eu foi. a + o = ao."],
+    ["I'm hungry.", "Estou com fome.", ["Tô com fome"], "Estar com + fome, sede, frio, sono."],
+    ["I'm going to eat.", "Vou comer.", [], "No 'a' after vou."],
+    ["I like coffee.", "Gosto de café.", ["Gosto de cafe"], "Gostar always takes de."],
+    ["I don't know.", "Não sei.", [], ""],
+    ["Can you repeat that, please?", "Pode repetir, por favor?", ["Você pode repetir, por favor", "Pode repetir", "Por favor, pode repetir", "Poderia repetir, por favor"], "Your most useful repair phrase."],
+    ["Slower, please.", "Mais devagar, por favor.", ["Mais devagar"], ""],
+    ["This is my sister.", "Essa é a minha irmã.", ["Essa é minha irmã", "Esta é a minha irmã", "Esta é minha irmã"], "Brazilians often use essa for 'this' in speech."],
+    ["My parents live in Brazil.", "Meus pais moram no Brasil.", ["Os meus pais moram no Brasil", "Meus pais vivem no Brasil"], "Pais = parents, parentes = relatives. em + o = no."],
+    ["We have two children.", "Temos dois filhos.", ["Nós temos dois filhos", "A gente tem dois filhos"], "Filhos covers sons and children."],
+    ["Where is the bathroom?", "Onde fica o banheiro?", ["Onde é o banheiro", "Onde está o banheiro", "Cadê o banheiro"], "Portugal: casa de banho."],
+    ["The food is delicious!", "A comida está uma delícia!", ["A comida tá uma delícia", "A comida está deliciosa", "A comida tá deliciosa", "Está uma delícia", "Tá uma delícia"], ""],
+    ["I'm full, thank you. (said by a man)", "Estou satisfeito, obrigado.", ["Já estou satisfeito, obrigado", "Tô satisfeito, obrigado"], "A woman says: Estou satisfeita, obrigada."],
+    ["I'm looking for my phone.", "Estou procurando meu celular.", ["Estou procurando o meu celular", "Tô procurando meu celular", "Tô procurando o meu celular", "Estou procurando o celular"], "Procurar = look for. Buscar = pick up."],
+    ["Can you pick me up at the airport?", "Você pode me buscar no aeroporto?", ["Pode me buscar no aeroporto", "Você me busca no aeroporto", "Pode me pegar no aeroporto", "Você pode me pegar no aeroporto"], "Buscar = pick up or fetch someone."],
+    ["We're going to Brazil in July.", "A gente vai pro Brasil em julho.", ["A gente vai ao Brasil em julho", "A gente vai para o Brasil em julho", "Vamos ao Brasil em julho", "Vamos para o Brasil em julho", "Vamos pro Brasil em julho", "Nós vamos ao Brasil em julho", "Nós vamos para o Brasil em julho"], "A gente + vai is how most Brazilians say it."],
+    ["She is tired today.", "Ela está cansada hoje.", ["Hoje ela está cansada", "Ela tá cansada hoje", "Hoje ela tá cansada"], "Estar for how someone is right now."],
+    ["It was very good!", "Foi muito bom!", ["Estava muito bom", "Tava muito bom"], "Foi: the event as a whole. Estava: how it was while it lasted."],
+    ["Have you eaten yet?", "Você já comeu?", ["Já comeu", "Você comeu"], "Answer: Já comi, or Ainda não."],
+    ["I miss you.", "Estou com saudade de você.", ["Estou com saudades de você", "Tô com saudade de você", "Tô com saudades de você", "Saudade de você", "Saudades de você", "Sinto sua falta", "Sinto saudade de você"], "Saudade: one of the first words family will teach you."]
   ]});
 
   window.PT_DECKS = D;
